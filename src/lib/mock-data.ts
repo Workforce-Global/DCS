@@ -292,22 +292,22 @@ export const mockFaceSheetAuditRecords: AuditRecord[] = [
   { id: 'fs_005', name: 'Eleanor Roosevelt - Face Sheet', category: 'Resident Records Management', assignedRole: 'Admin Assistant', lastCompletedDate: new Date(2023, 11, 1), status: 'Archived', notes: 'Resident discharged.', validator: 'Administrator Designee', evidenceLink: 'https://example.com/fs_roosevelt_archived.pdf', createdAt: new Date(2023,1,1), updatedAt: new Date(2023,11,1), residentCareFlags: [] },
 ].map(record => ({
     ...record,
-    lastCompletedDate: record.lastCompletedDate ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate : parseISO(record.lastCompletedDate as unknown as string)) : null,
-    createdAt: record.createdAt instanceof Date ? record.createdAt : parseISO(record.createdAt as unknown as string),
-    updatedAt: record.updatedAt instanceof Date ? record.updatedAt : parseISO(record.updatedAt as unknown as string),
+    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
 }));
 
 
 export const mockCarePlanAuditRecords: AuditRecord[] = [
   { id: 'cp_001', name: 'George Washington - Care Plan Q2 Review', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', lastCompletedDate: new Date(2025, 3, 20), status: 'Active', validator: 'Director (Owner)', evidenceLink: 'https://example.com/cp_washington.pdf', chapterReferenceTag: 'Ch. 2.15', createdAt: new Date(2025,3,20), updatedAt: new Date(2025,3,20) },
   { id: 'cp_002', name: 'Harriet Tubman - Care Plan Initial', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Active', notes: 'New admission, care plan established.', validator: 'Director (Owner)', createdAt: new Date(2025,4,5), updatedAt: new Date(2025,4,5) },
-  { id: 'cp_003', name: 'Isaac Newton - Care Plan Annual Update', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Review Needed', notes: 'Annual review scheduled for next week.', validator: 'Director (Owner)', createdAt: new Date(2024,5,1), updatedAt: new Date(2025,4,1) },
+  { id: 'cp_003', name: 'Isaac Newton - Care Plan Annual Update', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Needs Review', notes: 'Annual review scheduled for next week.', validator: 'Director (Owner)', createdAt: new Date(2024,5,1), updatedAt: new Date(2025,4,1) },
   { id: 'cp_004', name: 'Joan of Arc - Care Plan (Discharged)', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', lastCompletedDate: new Date(2024, 10, 1), status: 'Archived', notes: 'Resident moved to skilled nursing.', validator: 'Director (Owner)', createdAt: new Date(2024,1,15), updatedAt: new Date(2024,10,1) },
 ].map(record => ({
     ...record,
-    lastCompletedDate: record.lastCompletedDate ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate : parseISO(record.lastCompletedDate as unknown as string)) : null,
-    createdAt: record.createdAt instanceof Date ? record.createdAt : parseISO(record.createdAt as unknown as string),
-    updatedAt: record.updatedAt instanceof Date ? record.updatedAt : parseISO(record.updatedAt as unknown as string),
+    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
 }));
 
 export const mockProgressNoteAuditRecords: AuditRecord[] = [
@@ -316,9 +316,9 @@ export const mockProgressNoteAuditRecords: AuditRecord[] = [
   { id: 'pn_003', name: 'Clara Barton - Incident Note', category: 'Resident Progress Notes', assignedRole: 'Caregiver', status: 'Pending Review', notes: 'Minor fall, no injury. Doctor notified.', validator: 'Wellness Nurse', createdAt: new Date(2025,4,12), updatedAt: new Date(2025,4,12) },
 ].map(record => ({
     ...record,
-    lastCompletedDate: record.lastCompletedDate ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate : parseISO(record.lastCompletedDate as unknown as string)) : null,
-    createdAt: record.createdAt instanceof Date ? record.createdAt : parseISO(record.createdAt as unknown as string),
-    updatedAt: record.updatedAt instanceof Date ? record.updatedAt : parseISO(record.updatedAt as unknown as string),
+    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
 }));
 
 export const mockAdmissionDischargeRecords: AuditRecord[] = [
@@ -328,9 +328,9 @@ export const mockAdmissionDischargeRecords: AuditRecord[] = [
     { id: 'adm_004', name: 'Sarah Connor - Discharged', category: 'Resident Admissions & Discharges', assignedRole: 'Wellness Nurse', lastCompletedDate: new Date(2025, 3, 15), status: 'Discharge Complete', validator: 'Director (Owner)', notes: 'Successfully discharged to home care.', evidenceLink: 'https://example.com/discharge_sconnor.pdf', createdAt: new Date(2025, 3, 1), updatedAt: new Date(2025, 3, 15) },
 ].map(record => ({
     ...record,
-    lastCompletedDate: record.lastCompletedDate ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate : parseISO(record.lastCompletedDate as unknown as string)) : null,
-    createdAt: record.createdAt instanceof Date ? record.createdAt : parseISO(record.createdAt as unknown as string),
-    updatedAt: record.updatedAt instanceof Date ? record.updatedAt : parseISO(record.updatedAt as unknown as string),
+    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
 }));
 
 export const mockCaseManagementRecords: AuditRecord[] = [
@@ -341,9 +341,9 @@ export const mockCaseManagementRecords: AuditRecord[] = [
   { id: 'cm_005', name: 'Transitions Agency - Service Agreement', category: 'Case Management Coordination', assignedRole: 'Assistant Director', status: 'Action Required', notes: 'Service agreement needs legal review before signing.', validator: 'Director (Owner)', createdAt: new Date(2025,4,12), updatedAt: new Date(2025,4,12) },
 ].map(record => ({
     ...record,
-    lastCompletedDate: record.lastCompletedDate ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate : parseISO(record.lastCompletedDate as unknown as string)) : null,
-    createdAt: record.createdAt instanceof Date ? record.createdAt : parseISO(record.createdAt as unknown as string),
-    updatedAt: record.updatedAt instanceof Date ? record.updatedAt : parseISO(record.updatedAt as unknown as string),
+    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
 }));
 
 
@@ -420,10 +420,10 @@ export const mockCertifications: FacilityCertification[] = [
   { id: 'cert8', certificationName: 'EPA Environmental Compliance', certifyingAgency: 'EPA', issueDate: new Date(2024, 7, 1), expirationDate: new Date(2025, 4, 10), status: 'Expired', notes: 'Expired 3 days ago. URGENT.', createdAt: subMonths(now, 9), updatedAt: subMonths(now, 0)},
 ].map(cert => ({
     ...cert,
-    issueDate: cert.issueDate instanceof Date ? cert.issueDate : parseISO(cert.issueDate as unknown as string),
-    expirationDate: cert.expirationDate instanceof Date ? cert.expirationDate : parseISO(cert.expirationDate as unknown as string),
-    createdAt: cert.createdAt instanceof Date ? cert.createdAt : parseISO(cert.createdAt as unknown as string),
-    updatedAt: cert.updatedAt instanceof Date ? cert.updatedAt : parseISO(cert.updatedAt as unknown as string),
+    issueDate: cert.issueDate,
+    expirationDate: cert.expirationDate,
+    createdAt: cert.createdAt,
+    updatedAt: cert.updatedAt,
 }));
 
 
@@ -440,10 +440,10 @@ export const mockInstallations: FacilityInstallation[] = [
   { id: 'inst10', installationName: 'Wheelchair Ramp - Main Entrance', category: 'Accessibility', location: 'Main Entrance', lastInspectionDate: new Date(2025, 2, 1), nextInspectionDue: new Date(2026, 2, 1), inspectionFrequency: 'Annually', serviceVendor: 'Facility Maintenance Team', status: 'Operational', notes: 'No cracks or obstructions.', createdAt: subMonths(now, 2), updatedAt: subMonths(now, 1)},
 ].map(install => ({
     ...install,
-    lastInspectionDate: install.lastInspectionDate ? (install.lastInspectionDate instanceof Date ? install.lastInspectionDate : parseISO(install.lastInspectionDate as unknown as string)) : null,
-    nextInspectionDue: install.nextInspectionDue ? (install.nextInspectionDue instanceof Date ? install.nextInspectionDue : parseISO(install.nextInspectionDue as unknown as string)) : null,
-    createdAt: install.createdAt instanceof Date ? install.createdAt : parseISO(install.createdAt as unknown as string),
-    updatedAt: install.updatedAt instanceof Date ? install.updatedAt : parseISO(install.updatedAt as unknown as string),
+    lastInspectionDate: install.lastInspectionDate ? install.lastInspectionDate : null,
+    nextInspectionDue: install.nextInspectionDue ? install.nextInspectionDue : null,
+    createdAt: install.createdAt,
+    updatedAt: install.updatedAt,
 }));
 
 
@@ -547,98 +547,4 @@ export const mockMarRecords: AuditRecord[] = Array.from({ length: 30 }, (_, i) =
         updatedAt: actualTime,
         chapterReferenceTag: 'Ch. 7.03',
     };
-});
-
-
-const allMockAuditCollections = [
-  mockAuditRecords, 
-  mockFaceSheetAuditRecords, 
-  mockCarePlanAuditRecords, 
-  mockProgressNoteAuditRecords, 
-  mockAdmissionDischargeRecords,
-  mockCaseManagementRecords,
-  mockCertifications, 
-  mockInstallations,
-  mockMarRecords,
-];
-
-allMockAuditCollections.forEach(collection => {
-  collection.forEach((record: any) => { 
-    if (record.lastCompletedDate && typeof record.lastCompletedDate === 'string') {
-      const parsed = parseISO(record.lastCompletedDate);
-      if (isValid(parsed)) record.lastCompletedDate = parsed; else record.lastCompletedDate = null;
-    }
-    if (record.createdAt && typeof record.createdAt === 'string') {
-      const parsed = parseISO(record.createdAt);
-      if (isValid(parsed)) record.createdAt = parsed; else record.createdAt = new Date(0); // Fallback
-    }
-    if (record.updatedAt && typeof record.updatedAt === 'string') {
-      const parsed = parseISO(record.updatedAt);
-      if (isValid(parsed)) record.updatedAt = parsed; else record.updatedAt = new Date(0); // Fallback
-    }
-    if ('issueDate' in record && record.issueDate && typeof record.issueDate === 'string') {
-      const parsed = parseISO(record.issueDate);
-      if (isValid(parsed)) (record as FacilityCertification).issueDate = parsed; else (record as FacilityCertification).issueDate = new Date(0);
-    }
-    if ('expirationDate' in record && record.expirationDate && typeof record.expirationDate === 'string') {
-       const parsed = parseISO(record.expirationDate);
-       if (isValid(parsed)) (record as FacilityCertification).expirationDate = parsed; else (record as FacilityCertification).expirationDate = new Date(0);
-    }
-    if ('lastInspectionDate' in record && record.lastInspectionDate && typeof record.lastInspectionDate === 'string') {
-      const parsed = parseISO(record.lastInspectionDate);
-      if (isValid(parsed)) (record as FacilityInstallation).lastInspectionDate = parsed; else (record as FacilityInstallation).lastInspectionDate = null;
-    }
-    if ('nextInspectionDue' in record && record.nextInspectionDue && typeof record.nextInspectionDue === 'string') {
-      const parsed = parseISO(record.nextInspectionDue);
-      if (isValid(parsed)) (record as FacilityInstallation).nextInspectionDue = parsed; else (record as FacilityInstallation).nextInspectionDue = null;
-    }
-  });
-});
-
-mockTasks.forEach(task => {
-    if (task.startDate && typeof task.startDate === 'string') {
-        const parsed = parseISO(task.startDate);
-        if (isValid(parsed)) task.startDate = parsed; else task.startDate = new Date(0);
-    }
-    if (task.endDate && typeof task.endDate === 'string') {
-        const parsed = parseISO(task.endDate);
-        if (isValid(parsed)) task.endDate = parsed; else task.endDate = null;
-    }
-    if (task.lastCompletedOn && typeof task.lastCompletedOn === 'string') {
-        const parsed = parseISO(task.lastCompletedOn);
-        if (isValid(parsed)) task.lastCompletedOn = parsed; else task.lastCompletedOn = null;
-    }
-    task.activities.forEach(act => {
-        if (act.timestamp && typeof act.timestamp === 'string') {
-            const parsed = parseISO(act.timestamp);
-            if (isValid(parsed)) act.timestamp = parsed; else act.timestamp = new Date(0);
-        }
-    });
-    if (task.recurrenceConfig?.patternStartDate && typeof task.recurrenceConfig.patternStartDate === 'string') {
-        const parsed = parseISO(task.recurrenceConfig.patternStartDate);
-        if (isValid(parsed)) task.recurrenceConfig.patternStartDate = parsed; else task.recurrenceConfig.patternStartDate = new Date(0);
-    }
-    if (task.recurrenceConfig?.patternEndDate && typeof task.recurrenceConfig.patternEndDate === 'string') {
-         const parsed = parseISO(task.recurrenceConfig.patternEndDate);
-         if (isValid(parsed)) task.recurrenceConfig.patternEndDate = parsed; else task.recurrenceConfig.patternEndDate = null;
-    }
-});
-
-mockChecklistItems.forEach(item => {
-    if (item.dueDate && typeof item.dueDate === 'string') {
-        const parsed = parseISO(item.dueDate);
-        if (isValid(parsed)) item.dueDate = parsed; else item.dueDate = new Date(0);
-    }
-    if (item.createdAt && typeof item.createdAt === 'string') {
-        const parsed = parseISO(item.createdAt);
-        if (isValid(parsed)) item.createdAt = parsed; else item.createdAt = new Date(0);
-    }
-    if (item.statusUpdatedAt && typeof item.statusUpdatedAt === 'string') {
-        const parsed = parseISO(item.statusUpdatedAt);
-        if (isValid(parsed)) item.statusUpdatedAt = parsed; else item.statusUpdatedAt = null;
-    }
-    if (item.lastCompletedOn && typeof item.lastCompletedOn === 'string') {
-        const parsed = parseISO(item.lastCompletedOn);
-        if (isValid(parsed)) item.lastCompletedOn = parsed; else item.lastCompletedOn = null;
-    }
 });

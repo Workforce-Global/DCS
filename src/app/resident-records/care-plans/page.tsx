@@ -6,14 +6,18 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AuditTable } from '@/components/audit-tool/audit-table'; // Reusing AuditTable
-import { AuditRecordFormDialog } from '@/components/audit-tool/audit-record-form-dialog'; // Reusing FormDialog
-import { AttachEvidenceDialogAudit } from '@/components/audit-tool/attach-evidence-dialog-audit'; // Reusing EvidenceDialog
+import { AuditTable } from '@/components/audit-tool/audit-table';
+import { AuditRecordFormDialog } from '@/components/audit-tool/audit-record-form-dialog';
+import { AttachEvidenceDialogAudit } from '@/components/audit-tool/attach-evidence-dialog-audit';
 import type { AuditRecord, AuditStatus, AuditToolCategory, AppRole } from '@/types';
-import { PlusCircle, Search, Filter, FileDown, NotebookPen } from 'lucide-react'; // Changed icon
+import { PlusCircle, Search, Filter, FileDown, NotebookPen } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { allAuditCategories, allAuditStatuses, allAppRoles, allMockComplianceChapters } from '@/lib/mock-data';
+import { allAppRoles, allMockComplianceChapters } from '@/lib/mock-data';
 import { parseISO } from 'date-fns';
+
+type AuditRecordFormData = Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'lastCompletedDate'> & {
+  category?: AuditToolCategory;
+};
 
 export default function CarePlansPage() {
   const [carePlanRecords, setCarePlanRecords] = useState<AuditRecord[]>([]);
@@ -24,10 +28,9 @@ export default function CarePlansPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState<{
     status?: AuditStatus | 'all';
-    category?: AuditToolCategory | 'all'; 
     chapterReferenceTag?: string | 'all';
     assignedRole?: AppRole | 'all';
-  }>({ status: 'all', category: 'Resident Care Plans', chapterReferenceTag: 'all', assignedRole: 'all' });
+  }>({ status: 'all', chapterReferenceTag: 'all', assignedRole: 'all' });
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<AuditRecord | null>(null);
@@ -74,11 +77,10 @@ export default function CarePlansPage() {
         (record.notes && record.notes.toLowerCase().includes(searchTerm.toLowerCase()));
       
       const statusMatch = filters.status === 'all' || record.status === filters.status;
-      const categoryMatch = filters.category === 'all' || record.category === filters.category;
       const chapterMatch = filters.chapterReferenceTag === 'all' || record.chapterReferenceTag === filters.chapterReferenceTag;
       const roleMatch = filters.assignedRole === 'all' || (Array.isArray(record.assignedRole) ? record.assignedRole.includes(filters.assignedRole as AppRole) : record.assignedRole === filters.assignedRole);
       
-      return searchMatch && statusMatch && categoryMatch && chapterMatch && roleMatch;
+      return searchMatch && statusMatch && chapterMatch && roleMatch;
     });
   }, [carePlanRecords, searchTerm, filters]);
 
@@ -177,11 +179,6 @@ export default function CarePlansPage() {
   };
 
   const carePlanSpecificStatuses: AuditStatus[] = ['Active', 'Needs Review', 'Archived', 'Pending Review'];
-
-  type AuditRecordFormData = Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'lastCompletedDate'> & {
-    category?: AuditToolCategory; // Make category optional here as it's enforced in save
-  };
-
 
   return (
     <div className="space-y-6">

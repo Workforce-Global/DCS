@@ -9,10 +9,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { AuditTable } from '@/components/audit-tool/audit-table';
 import { AuditRecordFormDialog } from '@/components/audit-tool/audit-record-form-dialog';
 import { AttachEvidenceDialogAudit } from '@/components/audit-tool/attach-evidence-dialog-audit';
-import type { AuditRecord, AuditStatus, AuditToolCategory, AppRole } from '@/types';
+import type { AuditRecord, AuditStatus, AppRole } from '@/types';
 import { PlusCircle, Search, Filter, FileDown, Contact } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { allAppRoles, allMockComplianceChapters } from '@/lib/mock-data';
+import { allAppRoles } from '@/lib/mock-data';
 import { parseISO } from 'date-fns';
 
 export default function FaceSheetsPage() {
