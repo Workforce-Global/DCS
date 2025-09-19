@@ -12,10 +12,9 @@ import { AttachEvidenceDialogAudit } from '@/components/audit-tool/attach-eviden
 import type { AuditRecord, AuditStatus, AuditToolCategory, AppRole } from '@/types';
 import { PlusCircle, Search, Filter, FileDown, UserCheck } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { allAuditCategories, allAuditStatuses, allAppRoles, allMockComplianceChapters } from '@/lib/mock-data';
+import { allAppRoles } from '@/lib/mock-data';
 import { parseISO } from 'date-fns';
 
-// Specific form data type for this page, matching AuditRecordFormDialog's expectation
 type MovementLogFormData = Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'lastCompletedDate'> & {
   category?: AuditToolCategory; 
 };
@@ -29,10 +28,8 @@ export default function MovingInOutPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState<{
     status?: AuditStatus | 'all';
-    category?: AuditToolCategory | 'all'; 
-    chapterReferenceTag?: string | 'all';
     assignedRole?: AppRole | 'all';
-  }>({ status: 'all', category: 'Resident Admissions & Discharges', chapterReferenceTag: 'all', assignedRole: 'all' });
+  }>({ status: 'all', assignedRole: 'all' });
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<AuditRecord | null>(null);
@@ -79,11 +76,9 @@ export default function MovingInOutPage() {
         (record.notes && record.notes.toLowerCase().includes(searchTerm.toLowerCase()));
       
       const statusMatch = filters.status === 'all' || record.status === filters.status;
-      const categoryMatch = filters.category === 'all' || record.category === filters.category;
-      const chapterMatch = filters.chapterReferenceTag === 'all' || record.chapterReferenceTag === filters.chapterReferenceTag;
       const roleMatch = filters.assignedRole === 'all' || (Array.isArray(record.assignedRole) ? record.assignedRole.includes(filters.assignedRole as AppRole) : record.assignedRole === filters.assignedRole);
       
-      return searchMatch && statusMatch && categoryMatch && chapterMatch && roleMatch;
+      return searchMatch && statusMatch && roleMatch;
     });
   }, [movementRecords, searchTerm, filters]);
 
@@ -154,20 +149,15 @@ export default function MovingInOutPage() {
       toast({ title: "No Data to Export", description: "Please refine your filters or add data.", variant: "default" });
       return;
     }
-    const headers = ["ID", "Log Entry Name/Resident", "Category", "Staff Involved", "Validator", "Event Date", "Status", "Document Link", "Chapter Reference", "Notes", "Created At", "Updated At"];
+    const headers = ["ID", "Log Entry Name/Resident", "Staff Involved", "Event Date", "Status", "Document Link", "Notes"];
     const rows = filteredMovementRecords.map(record => [
       record.id,
       record.name,
-      record.category,
       Array.isArray(record.assignedRole) ? record.assignedRole.join('; ') : record.assignedRole,
-      record.validator || '',
       record.lastCompletedDate ? record.lastCompletedDate.toISOString().split('T')[0] : '', // Using lastCompletedDate as the primary date for the event
       record.status,
       record.evidenceLink || '',
-      record.chapterReferenceTag || '',
       record.notes || '',
-      record.createdAt.toISOString(),
-      record.updatedAt.toISOString(),
     ].map(field => `"${String(field).replace(/"/g, '""')}"`).join(','));
 
     const csvContent = "data:text/csv;charset=utf-8," + [headers.join(','), ...rows].join('\n');
@@ -189,7 +179,7 @@ export default function MovingInOutPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserCheck className="h-6 w-6 text-accent" /> 
-            Resident Admissions & Discharges Log
+            Resident Move-In & Move-Out Log
           </CardTitle>
           <CardDescription>
             Track and manage resident admissions, discharges, and related documentation.
@@ -198,7 +188,7 @@ export default function MovingInOutPage() {
         <CardContent>
           <div className="mb-6 p-4 bg-muted/30 rounded-lg shadow space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-end">
-              <div className="relative md:col-span-2 xl:col-span-1">
+              <div className="relative md:col-span-2 xl:col-span-2">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   type="search"
@@ -226,16 +216,6 @@ export default function MovingInOutPage() {
                 <SelectContent>
                   <SelectItem value="all">All Staff Roles</SelectItem>
                   {allAppRoles.map(role => <SelectItem key={role} value={role}>{role}</SelectItem>)}
-                </SelectContent>
-              </Select>
-              <Select value={String(filters.chapterReferenceTag)} onValueChange={(value) => handleFilterChange('chapterReferenceTag', value)}>
-                <SelectTrigger>
-                  <Filter className="mr-2 h-4 w-4 text-muted-foreground" />
-                  <SelectValue placeholder="Filter by Chapter Tag" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Chapter Tags</SelectItem>
-                  {allMockComplianceChapters.map(tag => <SelectItem key={tag} value={tag}>{tag}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>

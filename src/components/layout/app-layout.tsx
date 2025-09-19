@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -70,7 +71,7 @@ const navGroups: NavGroup[] = [
     icon: SidebarIcons.Users,
     defaultOpen: true,
     items: [
-      { href: '/resident-records/face-sheets', label: 'Resident Profiles', icon: SidebarIcons.ProfilesFaceSheets },
+      { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
       { href: '/resident-records/care-plans', label: 'Care Plans', icon: SidebarIcons.NotebookPen },
       { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
       { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
