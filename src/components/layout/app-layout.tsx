@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -82,7 +83,7 @@ const navGroups: NavGroup[] = [
     defaultOpen: true,
     items: [
       { href: '/medication-clinical/mar-logs', label: 'MAR Logs', icon: SidebarIcons.MARLogs },
-      { href: '/medication-clinical/prn-monitoring', label: 'PRN Documentation', icon: SidebarIcons.PRNMonitoring },
+      { href: '/medication-clinical/prn-monitoring', label: 'PRN Monitoring', icon: SidebarIcons.PRNMonitoring },
       { href: '/medication-clinical/controlled-meds-log', label: 'Controlled Meds Log', icon: SidebarIcons.FileLock },
       { href: '/medication-clinical/med-room-access-log', label: 'Med Room Access Log', icon: SidebarIcons.DoorOpen },
       { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.Reports },
