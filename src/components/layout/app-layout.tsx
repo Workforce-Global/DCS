@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -89,7 +88,7 @@ const navGroups: NavGroup[] = [
       { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.AuditReports },
     ],
   },
-    {
+  {
     label: 'Facility Management',
     icon: SidebarIcons.FacilityManagement,
     defaultOpen: false,
@@ -99,6 +98,18 @@ const navGroups: NavGroup[] = [
        { href: '/facility-management/inspection-logs', label: 'Inspection Logs', icon: SidebarIcons.FileSearch },
        { href: '/security-behavior/smoking-compliance', label: 'Smoking Supervision', icon: SidebarIcons.SmokingCompliance },
        { href: '/facility-management/reports', label: 'Facility Reports', icon: SidebarIcons.Reports },
+    ],
+  },
+  {
+    label: 'Resident Services',
+    icon: SidebarIcons.ResidentServicesGroup,
+    defaultOpen: false,
+    items: [
+      { href: '/resident-services/activities', label: 'Activities', icon: SidebarIcons.Activities },
+      { href: '/resident-services/visitor-log', label: 'Visitor Log', icon: SidebarIcons.VisitorLog },
+      { href: '/resident-services/meals-nutrition', label: 'Meals & Nutrition', icon: SidebarIcons.MealsNutrition },
+      { href: '/resident-services/laundry-services', label: 'Laundry Services', icon: SidebarIcons.LaundryServices },
+      { href: '/resident-services/supply-inventory', label: 'Supply Inventory', icon: SidebarIcons.SupplyInventory },
     ],
   },
   {

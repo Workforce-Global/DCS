@@ -102,6 +102,13 @@ import {
   Package,
   FilePlus,
   BarChart,
+  ConciergeBell,
+  CalendarDays,
+  Dumbbell,
+  Ship,
+  CookingPot,
+  WashingMachine as LaundryIcon,
+  Box,
 } from 'lucide-react';
 import type { TaskCategory, ResolutionStatus, TaskFrequency, FacilityInstallation, ResidentCareFlag, AuditToolCategory } from '@/types';
 
@@ -201,25 +208,8 @@ export const SidebarIcons = {
   GoBagChecklist: Briefcase,
   NineOneOneLog: PhoneCall,
 
-  FacilityOpsServicesGroup: LayoutGrid,
-  Building: Building,
+  FacilityManagement: Building,
   Wrench: Wrench,
-  Archive: Archive,
-  GroceryFoodPurchases: ShoppingCart,
-  CleaningSuppliesOrders: SprayCan,
-  FoodDryGoodsInventory: Boxes,
-  CleaningSuppliesInventory: Archive,
-  MaintenanceRequestLog: Wrench,
-  FacilityRepairHistory: History,
-  PreventiveMaintenanceSchedule: CalendarCheck,
-  VendorContactDirectory: BookUser,
-  WeeklyMealSchedule: Utensils,
-  MealPrepChecklist: ClipboardCheck,
-  TherapeuticDietTracker: Salad,
-  LeftoversLabelingLog: Tag,
-  WeeklyShowerSinkTempLogs: Thermometer,
-  DishwasherCycleTempRecord: WashingMachine,
-  ScaldRiskAudit: ShieldAlert,
 
   EnvironmentalSafetyGroup: Wind,
   PestControl: Bug,
@@ -278,7 +268,14 @@ export const SidebarIcons = {
   ApiIntegrations: Network,
   UserManagement: UserCog,
   Settings: Settings,
-  FacilityManagement: Building,
+
+  ResidentServicesGroup: ConciergeBell,
+  Activities: Dumbbell,
+  VisitorLog: BookUser,
+
+  MealsNutrition: CookingPot,
+  LaundryServices: LaundryIcon,
+  SupplyInventory: Box,
 };
 
 export const getTaskCategoryIcon = (category: TaskCategory): LucideIcon => {
