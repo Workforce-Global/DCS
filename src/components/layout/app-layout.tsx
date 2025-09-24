@@ -80,7 +80,7 @@ const navGroups: NavGroup[] = [
   {
     label: 'Medication Tracking',
     icon: SidebarIcons.MedicationECPGroup,
-    defaultOpen: true,
+    defaultOpen: false,
     items: [
       { href: '/medication-clinical/mar-logs', label: 'MAR Logs', icon: SidebarIcons.MARLogs },
       { href: '/medication-clinical/prn-monitoring', label: 'PRN Monitoring', icon: SidebarIcons.PRNMonitoring },
@@ -92,7 +92,7 @@ const navGroups: NavGroup[] = [
     {
     label: 'Facility Management',
     icon: SidebarIcons.FacilityManagement,
-    defaultOpen: true,
+    defaultOpen: false,
     items: [
        { href: '/facility-management/environmental-logs', label: 'Environmental Logs', icon: SidebarIcons.Building },
        { href: '/facility-management/maintenance-requests', label: 'Maintenance Requests', icon: SidebarIcons.Wrench },
@@ -104,7 +104,7 @@ const navGroups: NavGroup[] = [
   {
     label: 'Compliance Center',
     icon: SidebarIcons.RegulatoryOversightGroup,
-    defaultOpen: true,
+    defaultOpen: false,
     items: [
       { href: '/facility-certs-installations/certifications', label: 'Certificates', icon: SidebarIcons.Certifications },
       { href: '/core-operations/survey-readiness', label: 'Survey Packet', icon: SidebarIcons.SurveyReadiness },
@@ -208,7 +208,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                         isActive={pathname === item.href}
                                         tooltip={item.label}
                                     >
-                                        <item.icon className="h-5 w-5" />
+                                        {item.icon && <item.icon className="h-5 w-5" />}
                                         <span>{item.label}</span>
                                     </SidebarMenuButton>
                                 </Link>
@@ -239,7 +239,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                 isActive={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href) && (pathname.charAt(item.href.length) === '/' || pathname.length === item.href.length))}
                                 tooltip={item.label}
                             >
-                                <item.icon className="h-5 w-5" />
+                                {item.icon && <item.icon className="h-5 w-5" />}
                                 <span>{item.label}</span>
                             </SidebarMenuButton>
                             </Link>
