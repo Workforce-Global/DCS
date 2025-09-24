@@ -182,6 +182,9 @@ export const SidebarIcons = {
   DoctorOrders: NotebookPen,
   FileLock: FileLock,
   DoorOpen: DoorOpen,
+  ControlledMedsLog: FileLock,
+  MedRoomAccessLog: DoorOpen,
+  AuditReports: FilePieChart,
 
 
   ECPChartingGroup: FileEdit,
