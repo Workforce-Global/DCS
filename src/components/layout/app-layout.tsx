@@ -84,14 +84,14 @@ const navGroups: NavGroup[] = [
     items: [
       { href: '/medication-clinical/mar-logs', label: 'MAR Logs', icon: SidebarIcons.MARLogs },
       { href: '/medication-clinical/prn-monitoring', label: 'PRN Monitoring', icon: SidebarIcons.PRNMonitoring },
-      { href: '/medication-clinical/controlled-meds-log', label: 'Controlled Meds Log', icon: SidebarIcons.FileLock },
-      { href: '/medication-clinical/med-room-access-log', label: 'Med Room Access Log', icon: SidebarIcons.DoorOpen },
-      { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.Reports },
+      { href: '/medication-clinical/controlled-meds-log', label: 'Controlled Meds Log', icon: SidebarIcons.ControlledMedsLog },
+      { href: '/medication-clinical/med-room-access-log', label: 'Med Room Access Log', icon: SidebarIcons.MedRoomAccessLog },
+      { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.AuditReports },
     ],
   },
     {
     label: 'Facility Management',
-    icon: SidebarIcons.FacilityOpsServicesGroup,
+    icon: SidebarIcons.FacilityManagement,
     defaultOpen: true,
     items: [
        { href: '/facility-management/environmental-logs', label: 'Environmental Logs', icon: SidebarIcons.Building },

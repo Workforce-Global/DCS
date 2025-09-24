@@ -278,6 +278,7 @@ export const SidebarIcons = {
   ApiIntegrations: Network,
   UserManagement: UserCog,
   Settings: Settings,
+  FacilityManagement: Building,
 };
 
 export const getTaskCategoryIcon = (category: TaskCategory): LucideIcon => {
