@@ -75,6 +75,7 @@ const navGroups: NavGroup[] = [
       { href: '/resident-records/care-plans', label: 'Care Plans', icon: SidebarIcons.NotebookPen },
       { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
       { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
+      { href: '/resident-records/case-management', label: 'Case Management', icon: SidebarIcons.CaseManagement },
     ],
   },
     {
