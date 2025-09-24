@@ -54,7 +54,7 @@ const navGroups: NavGroup[] = [
     icon: SidebarIcons.Dashboard,
     defaultOpen: true,
     items: [
-      { href: '/', label: 'Home', icon: SidebarIcons.Dashboard },
+      { href: '/', label: 'Dashboard', icon: SidebarIcons.Dashboard },
     ],
   },
   {
@@ -73,8 +73,8 @@ const navGroups: NavGroup[] = [
     items: [
       { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
       { href: '/resident-records/care-plans', label: 'Care Plans', icon: SidebarIcons.NotebookPen },
-      { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
       { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
+      { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
     ],
   },
   {
@@ -191,7 +191,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
         <SidebarContent>
           {navGroups.map((group) => {
-            const isStandalone = group.items.length === 1 && group.label === 'Home';
+            const isStandalone = group.items.length === 1 && group.items[0].href === '/';
             if (isStandalone) {
                 const item = group.items[0];
                 return (
