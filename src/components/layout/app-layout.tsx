@@ -88,14 +88,16 @@ const navGroups: NavGroup[] = [
       { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.Reports },
     ],
   },
-  {
+    {
     label: 'Facility Management',
     icon: SidebarIcons.FacilityOpsServicesGroup,
     defaultOpen: true,
     items: [
-       { href: '/facility-certs-installations/installations', label: 'Facility Logs', icon: SidebarIcons.Building },
-       { href: '/facility-operations/maintenance/request-log', label: 'Maintenance', icon: SidebarIcons.Wrench },
-       { href: '/facility-operations/procurement/cleaning-supplies-inventory', label: 'Supply Inventory', icon: SidebarIcons.Archive },
+       { href: '/facility-management/environmental-logs', label: 'Environmental Logs', icon: SidebarIcons.Building },
+       { href: '/facility-management/maintenance-requests', label: 'Maintenance Requests', icon: SidebarIcons.Wrench },
+       { href: '/facility-management/inspection-logs', label: 'Inspection Logs', icon: SidebarIcons.FileSearch },
+       { href: '/security-behavior/smoking-compliance', label: 'Smoking Supervision', icon: SidebarIcons.SmokingCompliance },
+       { href: '/facility-management/reports', label: 'Facility Reports', icon: SidebarIcons.Reports },
     ],
   },
   {
