@@ -179,6 +179,9 @@ export const SidebarIcons = {
   DiscontinuedMeds: Archive,
   TreatmentHistory: Stethoscope,
   DoctorOrders: NotebookPen,
+  FileLock: FileLock,
+  DoorOpen: DoorOpen,
+
 
   ECPChartingGroup: FileEdit,
   FlaggedECPActions: Flag,

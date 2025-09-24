@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -73,8 +72,8 @@ const navGroups: NavGroup[] = [
     items: [
       { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
       { href: '/resident-records/care-plans', label: 'Care Plans', icon: SidebarIcons.NotebookPen },
-      { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
       { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
+      { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
     ],
   },
   {
@@ -82,8 +81,11 @@ const navGroups: NavGroup[] = [
     icon: SidebarIcons.MedicationECPGroup,
     defaultOpen: true,
     items: [
-      { href: '/medication-clinical/mar-logs', label: 'MAR Entries', icon: SidebarIcons.MARLogs },
+      { href: '/medication-clinical/mar-logs', label: 'MAR Logs', icon: SidebarIcons.MARLogs },
       { href: '/medication-clinical/prn-monitoring', label: 'PRN Documentation', icon: SidebarIcons.PRNMonitoring },
+      { href: '/medication-clinical/controlled-meds-log', label: 'Controlled Meds Log', icon: SidebarIcons.FileLock },
+      { href: '/medication-clinical/med-room-access-log', label: 'Med Room Access Log', icon: SidebarIcons.DoorOpen },
+      { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.Reports },
     ],
   },
   {
