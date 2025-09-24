@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -76,7 +77,7 @@ const navGroups: NavGroup[] = [
       { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
     ],
   },
-  {
+    {
     label: 'Medication Tracking',
     icon: SidebarIcons.MedicationECPGroup,
     defaultOpen: false,
@@ -88,14 +89,14 @@ const navGroups: NavGroup[] = [
       { href: '/medication-clinical/audit-reports', label: 'Audit & Reports', icon: SidebarIcons.AuditReports },
     ],
   },
-  {
+   {
     label: 'Facility Management',
     icon: SidebarIcons.FacilityManagement,
     defaultOpen: false,
     items: [
-       { href: '/facility-management/environmental-logs', label: 'Environmental Logs', icon: SidebarIcons.Building },
+       { href: '/facility-management/environmental-logs', label: 'Environmental Logs', icon: SidebarIcons.EnvironmentalLogs },
        { href: '/facility-management/maintenance-requests', label: 'Maintenance Requests', icon: SidebarIcons.Wrench },
-       { href: '/facility-management/inspection-logs', label: 'Inspection Logs', icon: SidebarIcons.FileSearch },
+       { href: '/facility-management/inspection-logs', label: 'Inspection Logs', icon: SidebarIcons.InspectionLogs },
        { href: '/security-behavior/smoking-compliance', label: 'Smoking Supervision', icon: SidebarIcons.SmokingCompliance },
        { href: '/facility-management/reports', label: 'Facility Reports', icon: SidebarIcons.Reports },
     ],
@@ -113,13 +114,15 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    label: 'Compliance Center',
+    label: 'Core Operations & Compliance',
     icon: SidebarIcons.RegulatoryOversightGroup,
     defaultOpen: false,
     items: [
-      { href: '/facility-certs-installations/certifications', label: 'Certificates', icon: SidebarIcons.Certifications },
       { href: '/core-operations/survey-readiness', label: 'Survey Packet', icon: SidebarIcons.SurveyReadiness },
-      { href: '/core-operations/audit-tool', label: 'Audit Logs', icon: SidebarIcons.AuditTool },
+      { href: '/core-operations/audit-tool', label: 'Audit Tool', icon: SidebarIcons.AuditTool },
+      { href: '/facility-certs-installations/certifications', label: 'Certificates', icon: SidebarIcons.Certifications },
+      { href: '/compliance-center/qapi-hub', label: 'QAPI Hub', icon: SidebarIcons.QapiHub },
+      { href: '/compliance-center/audit-trail', label: 'Audit Trail', icon: SidebarIcons.AuditTrail },
     ],
   },
 ];

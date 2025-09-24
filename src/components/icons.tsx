@@ -109,6 +109,8 @@ import {
   CookingPot,
   WashingMachine as LaundryIcon,
   Box,
+  Target, // for QAPI Hub
+  Database, // for Audit Trail
 } from 'lucide-react';
 import type { TaskCategory, ResolutionStatus, TaskFrequency, FacilityInstallation, ResidentCareFlag, AuditToolCategory } from '@/types';
 
@@ -210,26 +212,10 @@ export const SidebarIcons = {
 
   FacilityManagement: Building,
   Wrench: Wrench,
-
-  EnvironmentalSafetyGroup: Wind,
-  PestControl: Bug,
-  OxygenHandling: Wind,
-  PPEAudits: Shirt,
+  EnvironmentalLogs: Wind,
   MaintenanceRequests: Wrench,
-  HazardChecks: SearchCheck,
-
-  FoodNutritionGroup: ChefHat,
-  TempLogs: Thermometer,
-  DishwasherLogs: WashingMachine,
-  WeeklyMenu: Utensils,
-  GroceryInventory: ShoppingCart,
-  FoodSafetyAudits: ChefHat,
-
-  SecurityBehaviorGroup: ShieldCheck,
-  EntryExitLogs: DoorOpen,
+  InspectionLogs: FileSearch,
   SmokingCompliance: Cigarette,
-  BehaviorReports: SmilePlus,
-  VisitorLogNotifications: Users,
 
   RegulatoryOversightGroup: Gavel,
   FireDeptVisits: Building,
@@ -241,6 +227,8 @@ export const SidebarIcons = {
   FacilityCertsInstallationsGroup: Building2,
   Certifications: ShieldIcon,
   InstallationsInfrastructure: CpuIcon,
+  QapiHub: Target,
+  AuditTrail: Database,
 
   FinanceGroup: DollarSign,
   PurchaseRequests: ShoppingBag,
