@@ -108,7 +108,7 @@ export default function ResidentProgressNotesPage() {
         lastCompletedDate: (formData.status === 'Up-to-date' || formData.status === 'Resolved') ? new Date() : editingRecord.lastCompletedDate,
        };
       setProgressNoteRecords(prev => prev.map(r => r.id === editingRecord.id ? updatedRecord : r));
-      toast({ title: "Progress Note Updated", description: `Progress Note "${updatedRecord.name}" saved.` });
+      toast({ title: "Progress Note Updated", description: `Progress Note for "${updatedRecord.name}" saved.` });
     } else {
       const newRecord: AuditRecord = {
         id: `progressnote_${Date.now()}`, 
@@ -124,7 +124,7 @@ export default function ResidentProgressNotesPage() {
         lastCompletedDate: (formData.status === 'Up-to-date' || formData.status === 'Resolved') ? new Date() : null,
       };
       setProgressNoteRecords(prev => [newRecord, ...prev]);
-      toast({ title: "Progress Note Added", description: `New Progress Note "${newRecord.name}" added.` });
+      toast({ title: "Progress Note Added", description: `New Progress Note for "${newRecord.name}" added.` });
     }
     handleCloseForm();
   };
@@ -153,7 +153,7 @@ export default function ResidentProgressNotesPage() {
       toast({ title: "No Data to Export", description: "Please refine your filters or add data.", variant: "default" });
       return;
     }
-    const headers = ["ID", "Note Title/Resident", "Category", "Authored By", "Reviewed By (Validator)", "Last Updated", "Status", "Document Link", "Chapter Reference", "Notes Content", "Created At", "Updated At"];
+    const headers = ["ID", "Resident Name/Note Title", "Category", "Authored By", "Reviewed By (Validator)", "Last Updated", "Status", "Document Link", "Chapter Reference", "Notes Content", "Created At", "Updated At"];
     const rows = filteredProgressNoteRecords.map(record => [
       record.id,
       record.name,

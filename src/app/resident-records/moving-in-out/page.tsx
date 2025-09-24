@@ -104,7 +104,7 @@ export default function MovingInOutPage() {
         lastCompletedDate: (formData.status === 'Admission Complete' || formData.status === 'Discharge Complete' || formData.status === 'Resolved') ? new Date() : editingRecord.lastCompletedDate,
        };
       setMovementRecords(prev => prev.map(r => r.id === editingRecord.id ? updatedRecord : r));
-      toast({ title: "Movement Log Updated", description: `Log entry "${updatedRecord.name}" saved.` });
+      toast({ title: "Movement Log Updated", description: `Log entry for "${updatedRecord.name}" saved.` });
     } else {
       const newRecord: AuditRecord = {
         id: `movement_${Date.now()}`, 
@@ -120,7 +120,7 @@ export default function MovingInOutPage() {
         lastCompletedDate: (formData.status === 'Admission Complete' || formData.status === 'Discharge Complete' || formData.status === 'Resolved') ? new Date() : null,
       };
       setMovementRecords(prev => [newRecord, ...prev]);
-      toast({ title: "Movement Log Added", description: `New log entry "${newRecord.name}" added.` });
+      toast({ title: "Movement Log Added", description: `New log entry for "${newRecord.name}" added.` });
     }
     handleCloseForm();
   };
@@ -149,7 +149,7 @@ export default function MovingInOutPage() {
       toast({ title: "No Data to Export", description: "Please refine your filters or add data.", variant: "default" });
       return;
     }
-    const headers = ["ID", "Log Entry Name/Resident", "Staff Involved", "Event Date", "Status", "Document Link", "Notes"];
+    const headers = ["ID", "Resident Name", "Staff Involved", "Event Date", "Status", "Document Link", "Notes"];
     const rows = filteredMovementRecords.map(record => [
       record.id,
       record.name,

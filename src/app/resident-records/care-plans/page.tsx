@@ -106,7 +106,7 @@ export default function CarePlansPage() {
         lastCompletedDate: (formData.status === 'Active' || formData.status === 'Resolved') ? new Date() : editingRecord.lastCompletedDate,
        };
       setCarePlanRecords(prev => prev.map(r => r.id === editingRecord.id ? updatedRecord : r));
-      toast({ title: "Care Plan Updated", description: `Care plan "${updatedRecord.name}" saved.` });
+      toast({ title: "Care Plan Updated", description: `Care plan for "${updatedRecord.name}" saved.` });
     } else {
       const newRecord: AuditRecord = {
         id: `careplan_${Date.now()}`, 
@@ -122,7 +122,7 @@ export default function CarePlansPage() {
         lastCompletedDate: (formData.status === 'Active' || formData.status === 'Resolved') ? new Date() : null,
       };
       setCarePlanRecords(prev => [newRecord, ...prev]);
-      toast({ title: "Care Plan Added", description: `New care plan "${newRecord.name}" added.` });
+      toast({ title: "Care Plan Added", description: `New care plan for "${newRecord.name}" added.` });
     }
     handleCloseForm();
   };
@@ -151,7 +151,7 @@ export default function CarePlansPage() {
       toast({ title: "No Data to Export", description: "Please refine your filters or add data.", variant: "default" });
       return;
     }
-    const headers = ["ID", "Care Plan Name", "Category", "Assigned Staff", "Validator", "Last Reviewed/Updated", "Status", "Document Link", "Chapter Reference", "Notes", "Created At", "Updated At"];
+    const headers = ["ID", "Resident Name", "Category", "Assigned Staff", "Validator", "Last Reviewed/Updated", "Status", "Document Link", "Chapter Reference", "Notes", "Created At", "Updated At"];
     const rows = filteredCarePlanRecords.map(record => [
       record.id,
       record.name,
