@@ -260,7 +260,6 @@ export const SidebarIcons = {
   ResidentServicesGroup: ConciergeBell,
   Activities: Dumbbell,
   VisitorLog: BookUser,
-
   MealsNutrition: CookingPot,
   LaundryServices: LaundryIcon,
   SupplyInventory: Box,

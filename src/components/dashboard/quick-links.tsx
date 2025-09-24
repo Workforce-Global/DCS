@@ -46,7 +46,7 @@ export default function QuickLinks() {
       icon: Award,
     },
     {
-      href: '/reports',
+      href: '/tasks',
       title: 'Run Report',
       icon: BarChart,
     },

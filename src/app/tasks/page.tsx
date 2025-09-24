@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -169,7 +170,7 @@ export default function TasksPage() {
 
     toast({
         title: "Report Generation Started",
-        description: `Report for '${reportType}' from ${finalFilters.dateRange.from} to ${finalFilters.dateRange.to} is being processed. Criteria logged to console.`,
+        description: `Report for '${reportType}' from ${finalFilters.dateRange.from} to ${finalFilters.date-range.to} is being processed. Criteria logged to console.`,
         duration: 7000,
     });
     console.log("Report Summary:", reportSummary);
