@@ -5,3 +5,5 @@ import PlaceholderPageContent from '@/components/layout/placeholder-page-content
 export default function MedRoomAccessLogPage() {
   return <PlaceholderPageContent pageTitle="Medication Room Access Log" />;
 }
+
+    

@@ -313,3 +313,5 @@ export const getCareFlagIcon = (flag: ResidentCareFlag): LucideIcon | null => {
     default: return null;
   }
 };
+
+    

@@ -517,7 +517,6 @@ export const mockMarRecords: AuditRecord[] = Array.from({ length: 30 }, (_, i) =
     const resident = getRandomElement(residentNames);
     const med = getRandomElement(medications);
     const qmap = getRandomElement(staffNamesByRole['QMAP Supervisor'] || staffNamesByRole['Caregiver']);
-
     const scheduledTime = setMinutes(setHours(subDays(now, i % 5), getRandomElement([8, 12, 18, 22])), 0);
     const administrationRoll = Math.random();
     let status: AuditStatus;
@@ -548,3 +547,5 @@ export const mockMarRecords: AuditRecord[] = Array.from({ length: 30 }, (_, i) =
         chapterReferenceTag: 'Ch. 7.03',
     };
 });
+
+    
