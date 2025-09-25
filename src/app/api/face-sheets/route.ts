@@ -6,9 +6,6 @@ import { parseISO } from 'date-fns';
 
 export async function GET() {
   try {
-    // In a real application, you would fetch this data from your Supabase database.
-    // For now, we're returning mock data.
-    // Ensure dates are in ISO string format for JSON serialization.
     const dataWithSerializableDates: AuditRecord[] = mockFaceSheetAuditRecords.map(record => ({
       ...record,
       lastCompletedDate: record.lastCompletedDate 
@@ -23,7 +20,7 @@ export async function GET() {
     console.error("API Error in /api/face-sheets:", error);
     const errorMessage = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-        { message: "Internal Server Error fetching face sheet records.", error: errorMessage },
+        { message: "Internal Server Error fetching resident records.", error: errorMessage },
         { status: 500 }
     );
   }

@@ -72,10 +72,6 @@ const navGroups: NavGroup[] = [
     defaultOpen: true,
     items: [
       { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
-      { href: '/resident-records/care-plans', label: 'Care Plans', icon: SidebarIcons.NotebookPen },
-      { href: '/resident-records/progress-notes', label: 'Progress Notes', icon: SidebarIcons.TrendingUp },
-      { href: '/resident-records/moving-in-out', label: 'Move-in/out Logs', icon: SidebarIcons.ResidentsMovingInOut },
-      { href: '/resident-records/case-management', label: 'Case Management', icon: SidebarIcons.CaseManagement },
     ],
   },
     {
@@ -211,7 +207,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
         <SidebarContent>
           {navGroups.map((group) => {
-            const isStandalone = group.items.length === 1 && group.items[0].href === '/';
+            const isStandalone = group.items.length === 1 && (group.items[0].href === '/' || group.items[0].label === 'Resident Directory');
             if (isStandalone) {
                 const item = group.items[0];
                 return (
@@ -220,7 +216,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                              <SidebarMenuItem>
                                  <Link href={item.href} passHref legacyBehavior>
                                     <SidebarMenuButton
-                                        isActive={pathname === item.href}
+                                        isActive={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))}
                                         tooltip={item.label}
                                     >
                                         {item.icon && <item.icon className="h-5 w-5" />}

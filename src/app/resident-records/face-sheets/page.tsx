@@ -15,8 +15,8 @@ import { useToast } from "@/hooks/use-toast";
 import { allAppRoles } from '@/lib/mock-data';
 import { parseISO } from 'date-fns';
 
-export default function FaceSheetsPage() {
-  const [faceSheetRecords, setFaceSheetRecords] = useState<AuditRecord[]>([]);
+export default function ResidentDirectoryPage() {
+  const [residentRecords, setResidentRecords] = useState<AuditRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
@@ -34,13 +34,13 @@ export default function FaceSheetsPage() {
   const [selectedRecordForEvidence, setSelectedRecordForEvidence] = useState<AuditRecord | null>(null);
 
   useEffect(() => {
-    const fetchFaceSheetRecords = async () => {
+    const fetchResidentRecords = async () => {
       setLoading(true);
       setError(null);
       try {
         const response = await fetch('/api/face-sheets');
         if (!response.ok) {
-          throw new Error(`Failed to fetch face sheet records: ${response.statusText}`);
+          throw new Error(`Failed to fetch resident records: ${response.statusText}`);
         }
         const data: any[] = await response.json();
         const processedData: AuditRecord[] = data.map(item => ({
@@ -49,24 +49,24 @@ export default function FaceSheetsPage() {
           createdAt: parseISO(item.createdAt),
           updatedAt: parseISO(item.updatedAt),
         }));
-        setFaceSheetRecords(processedData);
+        setResidentRecords(processedData);
       } catch (err: any) {
-        console.error("Error fetching face sheet records:", err);
+        console.error("Error fetching resident records:", err);
         setError("Could not load resident records. Please try again later.");
         toast({ variant: "destructive", title: "Error", description: "Could not load resident records." });
       } finally {
         setLoading(false);
       }
     };
-    fetchFaceSheetRecords();
+    fetchResidentRecords();
   }, [toast]);
 
   const handleFilterChange = (filterName: keyof typeof filters, value: string) => {
     setFilters(prev => ({ ...prev, [filterName]: value === 'all' ? 'all' : value }));
   };
 
-  const filteredFaceSheetRecords = useMemo(() => {
-    return faceSheetRecords.filter(record => {
+  const filteredResidentRecords = useMemo(() => {
+    return residentRecords.filter(record => {
       const searchMatch = !searchTerm || 
         record.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
         (record.notes && record.notes.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -76,7 +76,7 @@ export default function FaceSheetsPage() {
       
       return searchMatch && statusMatch && roleMatch;
     });
-  }, [faceSheetRecords, searchTerm, filters]);
+  }, [residentRecords, searchTerm, filters]);
 
   const handleOpenForm = (record?: AuditRecord) => {
     setEditingRecord(record || null);
@@ -99,18 +99,18 @@ export default function FaceSheetsPage() {
         updatedAt: new Date(),
         lastCompletedDate: (formData.status === 'Up-to-date' || formData.status === 'Resolved') ? new Date() : editingRecord.lastCompletedDate,
        };
-      setFaceSheetRecords(prev => prev.map(r => r.id === editingRecord.id ? updatedRecord : r));
+      setResidentRecords(prev => prev.map(r => r.id === editingRecord.id ? updatedRecord : r));
       toast({ title: "Resident Record Updated", description: `Record for "${updatedRecord.name}" saved.` });
     } else {
       const newRecord: AuditRecord = {
         ...formData,
-        id: `facesheet_${Date.now()}`,
+        id: `resident_${Date.now()}`,
         category: recordCategory,
         createdAt: new Date(),
         updatedAt: new Date(),
         lastCompletedDate: (formData.status === 'Up-to-date' || formData.status === 'Resolved') ? new Date() : null,
       };
-      setFaceSheetRecords(prev => [newRecord, ...prev]);
+      setResidentRecords(prev => [newRecord, ...prev]);
       toast({ title: "Resident Record Added", description: `New record for "${newRecord.name}" added.` });
     }
     handleCloseForm();
@@ -127,7 +127,7 @@ export default function FaceSheetsPage() {
   };
 
   const handleSaveEvidence = (recordId: string, evidenceLink: string) => {
-    setFaceSheetRecords(prev => prev.map(r => r.id === recordId ? { ...r, evidenceLink, updatedAt: new Date() } : r));
+    setResidentRecords(prev => prev.map(r => r.id === recordId ? { ...r, evidenceLink, updatedAt: new Date() } : r));
     if (selectedRecordForEvidence && selectedRecordForEvidence.id === recordId) {
       setSelectedRecordForEvidence(prev => prev ? { ...prev, evidenceLink, updatedAt: new Date() } : null);
     }
@@ -136,12 +136,12 @@ export default function FaceSheetsPage() {
   };
 
   const handleExportData = () => {
-    if (filteredFaceSheetRecords.length === 0) {
+    if (filteredResidentRecords.length === 0) {
       toast({ title: "No Data to Export", description: "Please refine your filters or add data.", variant: "default" });
       return;
     }
     const headers = ["ID", "Resident Name", "Assigned Staff", "Last Reviewed", "Status", "Document Link", "Notes"];
-    const rows = filteredFaceSheetRecords.map(record => [
+    const rows = filteredResidentRecords.map(record => [
       record.id,
       record.name,
       Array.isArray(record.assignedRole) ? record.assignedRole.join('; ') : record.assignedRole,
@@ -162,7 +162,7 @@ export default function FaceSheetsPage() {
     toast({ title: "Export Successful", description: "Resident directory exported as CSV." });
   };
 
-  const faceSheetSpecificStatuses: AuditStatus[] = ['Up-to-date', 'Pending Review', 'Review Needed', 'Archived'];
+  const residentSpecificStatuses: AuditStatus[] = ['Up-to-date', 'Pending Review', 'Review Needed', 'Archived'];
 
   return (
     <div className="space-y-6">
@@ -173,7 +173,7 @@ export default function FaceSheetsPage() {
             Resident Directory
           </CardTitle>
           <CardDescription>
-            Manage and track all resident profiles and face sheets.
+            Manage and track all resident profiles and records.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -196,7 +196,7 @@ export default function FaceSheetsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Statuses</SelectItem>
-                  {faceSheetSpecificStatuses.map(stat => <SelectItem key={stat} value={stat}>{stat}</SelectItem>)}
+                  {residentSpecificStatuses.map(stat => <SelectItem key={stat} value={stat}>{stat}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Select value={String(filters.assignedRole)} onValueChange={(value) => handleFilterChange('assignedRole', value)}>
@@ -221,7 +221,7 @@ export default function FaceSheetsPage() {
           </div>
 
           <AuditTable 
-            records={filteredFaceSheetRecords}
+            records={filteredResidentRecords}
             onEditRecord={handleOpenForm}
             onAttachEvidence={handleOpenEvidenceModal}
             loading={loading}
