@@ -241,5 +241,3 @@ export interface StaffResponsibilityMatrixEntry {
     category: TaskCategory;
   }[];
 }
-
-    
