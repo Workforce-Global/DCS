@@ -1,4 +1,5 @@
 
+
 export type ResolutionStatus = 'Pending' | 'Resolved' | 'Escalated' | 'Complete' | 'Flagged';
 
 export type TaskCategory =
@@ -266,3 +267,5 @@ export interface StaffResponsibilityMatrixEntry {
     category: TaskCategory;
   }[];
 }
+
+    
