@@ -35,6 +35,7 @@ export interface ActivityLog {
   user: string;
   action: string;
   details: string;
+  taskName?: string; // Optional: To associate activity with a task name in aggregated views
 }
 
 export interface RecurrenceConfig {

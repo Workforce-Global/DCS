@@ -1,24 +1,25 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import type { Task, FacilityCertification, AuditRecord } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { parseISO } from 'date-fns';
-import WelcomeBanner from '@/components/dashboard/welcome-banner';
-import ComplianceScorecard from '@/components/dashboard/compliance-scorecard';
-import AlertsDeadlines from '@/components/dashboard/alerts-deadlines';
-import QuickLinks from '@/components/dashboard/quick-links';
-import TaskProgress from '@/components/dashboard/task-progress';
-import ResidentSummary from '@/components/dashboard/resident-summary';
+
 import { Skeleton } from '@/components/ui/skeleton';
+import TaskOverviewCard from '@/components/dashboard/task-overview-card';
+import MedicationOverviewCard from '@/components/dashboard/medication-overview-card';
+import ComplianceAlertsCard from '@/components/dashboard/compliance-alerts-card';
+import ResidentAlertsCard from '@/components/dashboard/resident-alerts-card';
+import FacilityOverviewCard from '@/components/dashboard/facility-overview-card';
+import RecentActivityCard from '@/components/dashboard/recent-activity-card';
+import TrendsChartCard from '@/components/dashboard/trends-chart-card';
+import WelcomeBanner from '@/components/dashboard/welcome-banner';
 
 
 export default function DashboardPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [certifications, setCertifications] = useState<FacilityCertification[]>([]);
-  const [faceSheets, setFaceSheets] = useState<AuditRecord[]>([]);
-  const [movements, setMovements] = useState<AuditRecord[]>([]);
+  const [residents, setResidents] = useState<AuditRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   const { toast } = useToast();
@@ -27,23 +28,19 @@ export default function DashboardPage() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const [tasksResponse, certsResponse, faceSheetsResponse, movementsResponse] = await Promise.all([
+        const [tasksResponse, certsResponse, residentsResponse] = await Promise.all([
           fetch('/api/tasks'),
           fetch('/api/facility-certifications'),
           fetch('/api/face-sheets'),
-          fetch('/api/admissions-discharges')
         ]);
 
         if (!tasksResponse.ok) throw new Error(`Failed to fetch tasks: ${tasksResponse.statusText}`);
         if (!certsResponse.ok) throw new Error(`Failed to fetch certifications: ${certsResponse.statusText}`);
-        if (!faceSheetsResponse.ok) throw new Error(`Failed to fetch face sheets: ${faceSheetsResponse.statusText}`);
-        if (!movementsResponse.ok) throw new Error(`Failed to fetch movements: ${movementsResponse.statusText}`);
-
+        if (!residentsResponse.ok) throw new Error(`Failed to fetch residents: ${residentsResponse.statusText}`);
 
         const tasksData: any[] = await tasksResponse.json();
         const certsData: any[] = await certsResponse.json();
-        const faceSheetsData: any[] = await faceSheetsResponse.json();
-        const movementsData: any[] = await movementsResponse.json();
+        const residentsData: any[] = await residentsResponse.json();
         
         const processDate = (date: any) => (date ? parseISO(date) : null);
         
@@ -63,7 +60,7 @@ export default function DashboardPage() {
             updatedAt: processDate(item.updatedAt),
         }));
         
-        const processedAuditRecords = (data: any[]): AuditRecord[] => data.map(item => ({
+        const processedResidents: AuditRecord[] = residentsData.map(item => ({
             ...item,
             lastCompletedDate: processDate(item.lastCompletedDate),
             createdAt: processDate(item.createdAt),
@@ -72,8 +69,7 @@ export default function DashboardPage() {
 
         setTasks(processedTasks);
         setCertifications(processedCerts);
-        setFaceSheets(processedAuditRecords(faceSheetsData));
-        setMovements(processedAuditRecords(movementsData));
+        setResidents(processedResidents);
 
       } catch (error) {
         console.error("Error fetching dashboard data:", error);
@@ -88,36 +84,55 @@ export default function DashboardPage() {
     };
     fetchData();
   }, [toast]);
-  
+
   if (loading) {
     return (
        <div className="space-y-6">
-        <WelcomeBanner />
+        <Skeleton className="h-24 w-full" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-48 w-full lg:col-span-2" />
+          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-48 w-full" />
+          <Skeleton className="h-48 w-full" />
           <Skeleton className="h-48 w-full" />
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-           <Skeleton className="h-64 w-full" />
-           <Skeleton className="h-64 w-full" />
+        <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+           <Skeleton className="h-80 w-full" />
+           <Skeleton className="h-80 w-full" />
         </div>
-        <Skeleton className="h-80 w-full" />
       </div>
     )
   }
 
+  // Assuming a mock role for demonstration
+  const userRole: 'Admin' | 'QMAP' | 'Caregiver' = 'Admin';
+
   return (
     <div className="space-y-6">
       <WelcomeBanner />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <ComplianceScorecard tasks={tasks} />
-        <QuickLinks />
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <TaskOverviewCard tasks={tasks} />
+        
+        { (userRole === 'Admin' || userRole === 'QMAP') && <MedicationOverviewCard tasks={tasks} /> }
+
+        { (userRole === 'Admin') && <ComplianceAlertsCard certifications={certifications} /> }
+
+        <ResidentAlertsCard residents={residents} />
+
+        { (userRole === 'Admin') && <FacilityOverviewCard /> }
       </div>
-       <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-         <TaskProgress tasks={tasks} />
-         <ResidentSummary residents={faceSheets} movements={movements} />
-       </div>
-      <AlertsDeadlines tasks={tasks} certifications={certifications} />
+      
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+            <TrendsChartCard tasks={tasks} />
+        </div>
+        <div className="lg:col-span-2">
+             { (userRole === 'Admin') && <RecentActivityCard tasks={tasks} /> }
+        </div>
+      </div>
+
     </div>
   );
 }
