@@ -1,21 +1,18 @@
 
 import { NextResponse } from 'next/server';
-import { mockMarRecords } from '@/lib/mock-data';
-import type { AuditRecord } from '@/types';
-import { parseISO } from 'date-fns';
+import { mockMedicationAdministrationRecords } from '@/lib/mock-data';
+import type { MedicationAdministrationRecord } from '@/types';
+import { parseISO, isValid } from 'date-fns';
 
 export async function GET() {
   try {
-    // In a real application, you would fetch this data from your Supabase database.
-    // For now, we're returning mock data.
     // Ensure dates are in ISO string format for JSON serialization.
-    const dataWithSerializableDates: AuditRecord[] = mockMarRecords.map(record => ({
+    const dataWithSerializableDates: MedicationAdministrationRecord[] = mockMedicationAdministrationRecords.map(record => ({
       ...record,
-      lastCompletedDate: record.lastCompletedDate 
-        ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate.toISOString() : parseISO(record.lastCompletedDate as unknown as string).toISOString()) 
-        : null,
-      createdAt: record.createdAt instanceof Date ? record.createdAt.toISOString() : parseISO(record.createdAt as unknown as string).toISOString(),
-      updatedAt: record.updatedAt instanceof Date ? record.updatedAt.toISOString() : parseISO(record.updatedAt as unknown as string).toISOString(),
+      scheduledTime: record.scheduledTime instanceof Date && isValid(record.scheduledTime) ? record.scheduledTime.toISOString() : new Date(0).toISOString(),
+      timeAdministered: record.timeAdministered && isValid(new Date(record.timeAdministered)) ? new Date(record.timeAdministered).toISOString() : null,
+      createdAt: record.createdAt instanceof Date && isValid(record.createdAt) ? record.createdAt.toISOString() : new Date(0).toISOString(),
+      updatedAt: record.updatedAt instanceof Date && isValid(record.updatedAt) ? record.updatedAt.toISOString() : new Date(0).toISOString(),
     }));
 
     return NextResponse.json(dataWithSerializableDates);
@@ -28,8 +25,3 @@ export async function GET() {
     );
   }
 }
-    
-
-    
-
-    

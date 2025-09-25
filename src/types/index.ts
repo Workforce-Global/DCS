@@ -1,5 +1,6 @@
 
 
+
 export type ResolutionStatus = 'Pending' | 'Resolved' | 'Escalated' | 'Complete' | 'Flagged';
 
 export type TaskCategory =
@@ -170,6 +171,32 @@ export interface AuditRecord {
   pasrrLink?: string;
   mdsLink?: string;
   consentLink?: string;
+}
+
+export type MARStatus = 'Due' | 'Given' | 'Missed' | 'Late' | 'Held' | 'Refused';
+
+export interface MedicationAdministrationRecord {
+  id: string;
+  residentId: string;
+  residentName: string;
+  roomNumber: string;
+  medicationName: string;
+  medicationBrand?: string;
+  dose: string;
+  route: string;
+  scheduledTime: Date;
+  status: MARStatus;
+  timeAdministered: Date | null;
+  administeredBy: string | null;
+  notes?: string | null;
+  isPRN: boolean;
+  reasonGiven?: string;
+  effectiveness?: 'Effective' | 'Not Effective' | 'Not Assessed';
+  isControlled: boolean;
+  remainingCount?: number;
+  witnessValidator?: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 

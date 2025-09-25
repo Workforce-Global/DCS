@@ -1,6 +1,6 @@
 
 
-import type { Task, TaskCategory, TaskFrequency, ResolutionStatus, AppRole, AuditToolCategory, AuditRecord, AuditStatus, StaffTrainingRecord, TrainingType, TrainingStatus, RecurrenceConfig, FacilityCertification, CertificationStatus, FacilityInstallation, InstallationStatus, InstallationFrequency, ResidentCareFlag, ChecklistItem, RecurringTask as RecurringTaskSeed, StaffResponsibilityMatrixEntry, EmergencyContact } from '@/types';
+import type { Task, TaskCategory, TaskFrequency, ResolutionStatus, AppRole, AuditToolCategory, AuditRecord, AuditStatus, StaffTrainingRecord, TrainingType, TrainingStatus, RecurrenceConfig, FacilityCertification, CertificationStatus, FacilityInstallation, InstallationStatus, InstallationFrequency, ResidentCareFlag, ChecklistItem, RecurringTask as RecurringTaskSeed, StaffResponsibilityMatrixEntry, EmergencyContact, MedicationAdministrationRecord, MARStatus } from '@/types';
 import { addDays, startOfDay, getDay, getDate, subDays, subMonths, addMonths, endOfMonth, subYears, isValid, parseISO, addYears, setHours, setMinutes } from 'date-fns';
 
 const getRandomElement = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -201,7 +201,7 @@ export const mockTasks: Task[] = specificTasksSeed.map((seed, i) => {
     notes: `Task instance for ${instanceStartDate.toLocaleDateString()}. ${getRandomElement(['Ensure proper documentation.', 'Follow up with validator.', 'Report any deviations.',''])}`,
     activities: [
       { timestamp: (isValid(initialActivityTimestamp) && initialActivityTimestamp > new Date()) ? new Date() : initialActivityTimestamp, user: 'System', action: 'Task Instance Generated', details: 'Task instance created based on recurrence pattern.' },
-      ...(status !== 'Pending' && instanceStartDate < new Date() ? [{ timestamp: instanceStartDate, user: assignedStaffMember, action: 'Task Actioned', details: `Task status set to ${status}.` }] : []),
+      ...(status !== 'Pending' ? [{ timestamp: instanceStartDate, user: assignedStaffMember, action: 'Task Actioned', details: `Task status set to ${status}.` }] : []),
       ...((status === 'Resolved' || status === 'Complete') && lastCompletedOn ? [{ timestamp: lastCompletedOn, user: completedBy || assignedStaffMember, action: 'Task Resolved/Completed', details: `Task marked as ${status}.` }] : []),
     ],
     evidenceLink: Math.random() > 0.6 ? `https://example.com/evidence_${i+1}.pdf` : undefined,
@@ -527,55 +527,72 @@ export const recurringTasksSeedData: RecurringTaskSeed[] = [
   }
 ];
 
-const residentNames = [
-  "Abigail Adams", "Benjamin Franklin", "Clara Barton", "Daniel Boone", "Eleanor Roosevelt", 
-  "George Washington", "Harriet Tubman", "Isaac Newton", "Joan of Arc", "Ken Adams", "Laura Palmer",
-  "Michael Johnson", "Sarah Connor"
-];
+const residentNames = residentNamesForFaceSheets;
 
 const medications = [
-  { name: "Lisinopril", dosage: "20mg", route: "Oral" },
-  { name: "Metformin", dosage: "500mg", route: "Oral" },
-  { name: "Amlodipine", dosage: "10mg", route: "Oral" },
-  { name: "Simvastatin", dosage: "40mg", route: "Oral" },
-  { name: "Insulin Glargine", dosage: "10 units", route: "Subcutaneous" },
-  { name: "Warfarin", dosage: "5mg", route: "Oral" },
-  { name: "Albuterol", dosage: "2 puffs", route: "Inhalation" },
+  { name: "Lisinopril", dosage: "20mg", route: "Oral", brand: "Zestril" },
+  { name: "Metformin", dosage: "500mg", route: "Oral", brand: "Glucophage" },
+  { name: "Amlodipine", dosage: "10mg", route: "Oral", brand: "Norvasc" },
+  { name: "Simvastatin", dosage: "40mg", route: "Oral", brand: "Zocor" },
+  { name: "Insulin Glargine", dosage: "10 units", route: "Subcutaneous", brand: "Lantus" },
+  { name: "Warfarin", dosage: "5mg", route: "Oral", brand: "Coumadin" },
+  { name: "Albuterol", dosage: "2 puffs", route: "Inhalation", brand: "ProAir" },
+  { name: "Lorazepam", dosage: "1mg", route: "Oral", brand: "Ativan" },
 ];
 
-export const mockMarRecords: AuditRecord[] = Array.from({ length: 30 }, (_, i) => {
-    const resident = getRandomElement(residentNames);
+export const mockMedicationAdministrationRecords: MedicationAdministrationRecord[] = Array.from({ length: 50 }, (_, i) => {
+    const residentInfo = getRandomElement(mockFaceSheetAuditRecords);
     const med = getRandomElement(medications);
     const qmap = getRandomElement(staffNamesByRole['QMAP Supervisor'] || staffNamesByRole['Caregiver']);
-    const scheduledTime = setMinutes(setHours(subDays(now, i % 5), getRandomElement([8, 12, 18, 22])), 0);
+    const scheduledTime = setMinutes(setHours(subDays(now, i % 7), getRandomElement([8, 12, 18, 22])), 0);
     const administrationRoll = Math.random();
-    let status: AuditStatus;
-    let actualTime: Date;
+    let status: MARStatus;
+    let timeAdministered: Date | null = null;
+    
+    const isPRN = Math.random() < 0.15;
+    const isControlled = med.name === 'Lorazepam' || med.name === 'Warfarin';
 
-    if (administrationRoll < 0.8) { // 80% administered on time
-        status = 'Administered';
-        actualTime = setMinutes(scheduledTime, getRandomElement([0, 1, -1, 2, -2]));
-    } else if (administrationRoll < 0.9) { // 10% administered late
+    if (administrationRoll < 0.75) {
+        status = 'Given';
+        timeAdministered = setMinutes(scheduledTime, getRandomElement([-2, -1, 0, 1, 2, 3, 4]));
+    } else if (administrationRoll < 0.85) {
         status = 'Late';
-        actualTime = setMinutes(scheduledTime, getRandomElement([35, 40, 55]));
-    } else { // 10% missed
+        timeAdministered = setMinutes(scheduledTime, getRandomElement([35, 40, 55]));
+    } else if (administrationRoll < 0.92) {
         status = 'Missed';
-        actualTime = scheduledTime; // For missed, actual time is the scheduled time
+    } else if (administrationRoll < 0.97) {
+        status = 'Refused';
+    } else {
+        status = 'Held';
     }
+
+    if (startOfDay(scheduledTime) > startOfDay(now)) {
+      status = 'Due';
+      timeAdministered = null;
+    }
+
 
     return {
         id: `mar_${i + 1}`,
-        name: `${resident} - ${med.name}`,
-        category: 'Medication Administration Record',
-        assignedRole: 'QMAP Supervisor', // The role responsible for giving the med
-        validator: 'Wellness Nurse',
-        lastCompletedDate: status !== 'Missed' ? actualTime : null, // Actual admin time
+        residentId: residentInfo.id,
+        residentName: residentInfo.name,
+        roomNumber: residentInfo.roomNumber || 'N/A',
+        medicationName: med.name,
+        medicationBrand: med.brand,
+        dose: med.dosage,
+        route: med.route,
+        scheduledTime: scheduledTime,
         status: status,
-        notes: `Dosage: ${med.dosage}, Route: ${med.route}. Scheduled: ${scheduledTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`,
+        timeAdministered: timeAdministered,
+        administeredBy: status === 'Given' || status === 'Late' ? qmap : null,
+        notes: status === 'Refused' ? 'Resident verbalized refusal.' : (status === 'Held' ? 'Held per RN instructions.' : null),
+        isPRN: isPRN,
+        reasonGiven: isPRN ? getRandomElement(['Pain', 'Anxiety', 'Nausea']) : undefined,
+        effectiveness: isPRN && status === 'Given' ? getRandomElement(['Effective', 'Not Effective', 'Not Assessed']) : undefined,
+        isControlled: isControlled,
+        remainingCount: isControlled && status === 'Given' ? Math.floor(Math.random() * 25) + 5 : undefined,
+        witnessValidator: isControlled && status === 'Given' ? getRandomElement(allMockStaffNames.filter(name => name !== qmap)) : undefined,
         createdAt: scheduledTime,
-        updatedAt: actualTime,
-        chapterReferenceTag: 'Ch. 7.03',
+        updatedAt: timeAdministered || scheduledTime,
     };
 });
-
-    
