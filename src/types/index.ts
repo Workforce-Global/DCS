@@ -129,6 +129,13 @@ export type AuditStatus =
   | 'Late';        // For MAR
 
 
+export interface EmergencyContact {
+    name: string;
+    relation: string;
+    phone: string;
+    email: string;
+}
+
 export interface AuditRecord {
   id: string;
   name: string; 
@@ -136,13 +143,32 @@ export interface AuditRecord {
   assignedRole: AppRole | AppRole[]; 
   validator?: AppRole | string | null; 
   lastCompletedDate?: Date | null; 
-  status: AuditStatus; 
+  status: AuditStatus | 'Active' | 'Discharged' | 'Deceased' | 'Pending Move-in'; // Merging statuses
   evidenceLink?: string; 
   chapterReferenceTag?: string; 
   notes?: string; 
   createdAt: Date;
   updatedAt: Date;
+
+  // Expanded Resident Profile Fields
+  avatarUrl?: string;
+  dob?: string;
+  gender?: 'Male' | 'Female' | 'Other';
+  ethnicity?: string;
+  primaryLanguage?: string;
+  roomNumber?: string;
+  admissionDate?: string;
+  dischargeDate?: string;
+  dischargeReason?: string;
+  attendingPhysician?: string;
+  responsibleParty?: string;
   residentCareFlags?: ResidentCareFlag[];
+  allergies?: string;
+  dietaryNeeds?: string;
+  emergencyContacts?: EmergencyContact[];
+  pasrrLink?: string;
+  mdsLink?: string;
+  consentLink?: string;
 }
 
 

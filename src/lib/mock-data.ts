@@ -1,6 +1,6 @@
 
 
-import type { Task, TaskCategory, TaskFrequency, ResolutionStatus, AppRole, AuditToolCategory, AuditRecord, AuditStatus, StaffTrainingRecord, TrainingType, TrainingStatus, RecurrenceConfig, FacilityCertification, CertificationStatus, FacilityInstallation, InstallationStatus, InstallationFrequency, ResidentCareFlag, ChecklistItem, RecurringTask as RecurringTaskSeed, StaffResponsibilityMatrixEntry } from '@/types';
+import type { Task, TaskCategory, TaskFrequency, ResolutionStatus, AppRole, AuditToolCategory, AuditRecord, AuditStatus, StaffTrainingRecord, TrainingType, TrainingStatus, RecurrenceConfig, FacilityCertification, CertificationStatus, FacilityInstallation, InstallationStatus, InstallationFrequency, ResidentCareFlag, ChecklistItem, RecurringTask as RecurringTaskSeed, StaffResponsibilityMatrixEntry, EmergencyContact } from '@/types';
 import { addDays, startOfDay, getDay, getDate, subDays, subMonths, addMonths, endOfMonth, subYears, isValid, parseISO, addYears, setHours, setMinutes } from 'date-fns';
 
 const getRandomElement = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -284,24 +284,54 @@ export const mockAuditRecords: AuditRecord[] = Array.from({ length: 25 }, (_, i)
   };
 });
 
-export const mockFaceSheetAuditRecords: AuditRecord[] = [
-  { id: 'fs_001', name: 'Abigail Adams', category: 'Resident Records Management', assignedRole: 'Admin Assistant', lastCompletedDate: new Date(2025, 4, 1), status: 'Up-to-date', validator: 'Wellness Nurse', evidenceLink: 'https://example.com/fs_adams.pdf', createdAt: new Date(2024,10,1), updatedAt: new Date(2025,4,1), residentCareFlags: ['fall_risk_low', 'hypertension'] },
-  { id: 'fs_002', name: 'Benjamin Franklin', category: 'Resident Records Management', assignedRole: 'Admin Assistant', lastCompletedDate: new Date(2025, 3, 15), status: 'Up-to-date', validator: 'Wellness Nurse', createdAt: new Date(2024,9,15), updatedAt: new Date(2025,3,15), residentCareFlags: ['dementia', 'fall_risk_high'] },
-  { id: 'fs_003', name: 'Clara Barton', category: 'Resident Records Management', assignedRole: 'Admin Assistant', lastCompletedDate: new Date(2025, 0, 10), status: 'Review Needed', notes: 'Needs annual review by June.', validator: 'Wellness Nurse', createdAt: new Date(2024,5,10), updatedAt: new Date(2025,0,10), residentCareFlags: ['diabetes', 'walker'] },
-  { id: 'fs_004', name: 'Daniel Boone', category: 'Resident Records Management', assignedRole: 'Admin Assistant', status: 'Pending Review', notes: 'New resident, face sheet to be created.', validator: 'Wellness Nurse', createdAt: new Date(2025,4,10), updatedAt: new Date(2025,4,10), residentCareFlags: [] },
-  { id: 'fs_005', name: 'Eleanor Roosevelt', category: 'Resident Records Management', assignedRole: 'Admin Assistant', lastCompletedDate: new Date(2023, 11, 1), status: 'Archived', notes: 'Resident discharged.', validator: 'Administrator Designee', evidenceLink: 'https://example.com/fs_roosevelt_archived.pdf', createdAt: new Date(2023,1,1), updatedAt: new Date(2023,11,1), residentCareFlags: [] },
-].map(record => ({
-    ...record,
-    lastCompletedDate: record.lastCompletedDate ? record.lastCompletedDate : null,
-    createdAt: record.createdAt,
-    updatedAt: record.updatedAt,
-}));
+const residentNamesForFaceSheets = ["Abigail Adams", "Benjamin Franklin", "Clara Barton", "Daniel Boone", "Eleanor Roosevelt"];
+
+export const mockFaceSheetAuditRecords: AuditRecord[] = residentNamesForFaceSheets.map((name, i) => {
+    const isDischarged = name === 'Eleanor Roosevelt';
+    const admissionDate = getRandomDate(new Date(2022, 0, 1), new Date(2024, 0, 1));
+    const dischargeDate = isDischarged ? getRandomDate(new Date(2024, 1, 1), new Date()) : undefined;
+
+    return {
+        id: `fs_${i+1 < 100 ? `00${i+1}`.slice(-3) : i+1}`,
+        name,
+        category: 'Resident Records Management',
+        assignedRole: 'Admin Assistant',
+        lastCompletedDate: getRandomDate(new Date(2025, 0, 1), new Date(2025, 4, 1)),
+        status: isDischarged ? 'Discharged' : 'Active',
+        validator: 'Wellness Nurse',
+        createdAt: admissionDate,
+        updatedAt: getRandomDate(new Date(2025, 4, 1), new Date()),
+        
+        // Expanded Resident Profile Fields
+        avatarUrl: `https://i.pravatar.cc/150?u=${name.replace(/\s/g, '')}`,
+        dob: getRandomDate(new Date(1930, 0, 1), new Date(1950, 0, 1)).toISOString().split('T')[0],
+        gender: Math.random() > 0.5 ? 'Female' : 'Male',
+        ethnicity: getRandomElement(['Caucasian', 'African American', 'Hispanic', 'Asian']),
+        primaryLanguage: 'English',
+        roomNumber: `${getRandomElement([1, 2])}0${i + 1}`,
+        admissionDate: admissionDate.toISOString().split('T')[0],
+        dischargeDate: dischargeDate?.toISOString().split('T')[0],
+        dischargeReason: isDischarged ? getRandomElement(['Hospital Transfer', 'Family Request', 'Moved to higher level of care']) : undefined,
+        attendingPhysician: 'Dr. Evelyn Reed (MD Consultant)',
+        responsibleParty: `${name.split(' ')[0]}'s Son/Daughter`,
+        residentCareFlags: getRandomCareFlags(),
+        allergies: Math.random() > 0.7 ? 'Penicillin' : 'None',
+        dietaryNeeds: Math.random() > 0.6 ? 'Low Sodium' : 'Standard Diet',
+        emergencyContacts: [
+            { name: `John ${name.split(' ')[1]}`, relation: 'Son', phone: '555-123-4567', email: `john.${name.split(' ')[1].toLowerCase()}@example.com` },
+            { name: `Jane ${name.split(' ')[1]}`, relation: 'Daughter', phone: '555-987-6543', email: `jane.${name.split(' ')[1].toLowerCase()}@example.com` }
+        ],
+        pasrrLink: `https://example.com/docs/pasrr_${i+1}.pdf`,
+        mdsLink: `https://example.com/docs/mds_${i+1}.pdf`,
+        consentLink: `https://example.com/docs/consent_${i+1}.pdf`,
+    };
+});
 
 
 export const mockCarePlanAuditRecords: AuditRecord[] = [
   { id: 'cp_001', name: 'George Washington - Care Plan Q2 Review', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', lastCompletedDate: new Date(2025, 3, 20), status: 'Active', validator: 'Director (Owner)', evidenceLink: 'https://example.com/cp_washington.pdf', chapterReferenceTag: 'Ch. 2.15', createdAt: new Date(2025,3,20), updatedAt: new Date(2025,3,20) },
   { id: 'cp_002', name: 'Harriet Tubman - Care Plan Initial', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Active', notes: 'New admission, care plan established.', validator: 'Director (Owner)', createdAt: new Date(2025,4,5), updatedAt: new Date(2025,4,5) },
-  { id: 'cp_003', name: 'Isaac Newton - Care Plan Annual Update', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Needs Review', notes: 'Annual review scheduled for next week.', validator: 'Director (Owner)', createdAt: new Date(2024,5,1), updatedAt: new Date(2025,4,1) },
+  { id: 'cp_003', name: 'Isaac Newton - Care Plan Annual Update', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', status: 'Review Needed', notes: 'Annual review scheduled for next week.', validator: 'Director (Owner)', createdAt: new Date(2024,5,1), updatedAt: new Date(2025,4,1) },
   { id: 'cp_004', name: 'Joan of Arc - Care Plan (Discharged)', category: 'Resident Care Plans', assignedRole: 'Wellness Nurse', lastCompletedDate: new Date(2024, 10, 1), status: 'Archived', notes: 'Resident moved to skilled nursing.', validator: 'Director (Owner)', createdAt: new Date(2024,1,15), updatedAt: new Date(2024,10,1) },
 ].map(record => ({
     ...record,
