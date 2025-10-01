@@ -59,20 +59,20 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
+    label: 'Resident Records',
+    icon: SidebarIcons.Users,
+    defaultOpen: true,
+    items: [
+      { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
+    ],
+  },
+  {
     label: 'Checklist & Task Manager',
     icon: SidebarIcons.Checklists,
     defaultOpen: true,
     items: [
       { href: '/checklists', label: 'Daily/Weekly Checklists', icon: SidebarIcons.Checklists },
       { href: '/tasks', label: 'Task History & Reporting', icon: SidebarIcons.History },
-    ],
-  },
-  {
-    label: 'Resident Records',
-    icon: SidebarIcons.Users,
-    defaultOpen: true,
-    items: [
-      { href: '/resident-records/face-sheets', label: 'Resident Directory', icon: SidebarIcons.ProfilesFaceSheets },
     ],
   },
     {
@@ -226,7 +226,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
         <SidebarContent>
           {navGroups.map((group) => {
-            const isStandalone = group.items.length === 1 && (group.items[0].href === '/' || group.items[0].label === 'Resident Directory');
+            const isStandalone = group.items.length === 1;
             if (isStandalone) {
                 const item = group.items[0];
                 return (
@@ -333,5 +333,3 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     </SidebarProvider>
   );
 }
-
-    
