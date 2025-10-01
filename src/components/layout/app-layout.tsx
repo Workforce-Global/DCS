@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import React, { useState, useEffect, useMemo } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -30,9 +30,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Shield as ShieldIcon, LogOut, UserCircle, Moon, Sun, ChevronDown, ChevronUp } from 'lucide-react';
+import { Shield as ShieldIcon, LogOut, UserCircle, Moon, Sun, ChevronDown, ChevronUp, Loader2 } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
 import { SidebarIcons } from '@/components/icons';
+import { useAuth } from '@/context/auth-context';
 import type { AppRole } from '@/types'; 
 
 interface NavItem {
@@ -126,6 +127,7 @@ const navGroups: NavGroup[] = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { user, loading, logout } = useAuth();
   const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
   const [mounted, setMounted] = React.useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
@@ -191,6 +193,23 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const toggleGroup = (groupLabel: string) => {
     setOpenGroups(prev => ({ ...prev, [groupLabel]: !prev[groupLabel] }));
   };
+
+  if (loading) {
+     return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!user && pathname !== '/login') {
+    return null; // or a loading spinner, AuthProvider will handle the redirect
+  }
+  
+  if (pathname === '/login') {
+    return <>{children}</>;
+  }
+
 
   if (!mounted) { 
     return null;
@@ -280,13 +299,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+              <Button variant="ghost" className="relative h-10 rounded-full flex items-center gap-2 px-2">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://placehold.co/40x40.png?text=DCS&font=roboto" alt="DCS Logo - Shield with Cross" data-ai-hint="shield cross logo" />
+                  <AvatarImage src={`https://i.pravatar.cc/150?u=${user?.name.replace(/\s/g, '')}`} alt={user?.name} />
                   <AvatarFallback>
                     <UserCircle className="h-6 w-6" />
                   </AvatarFallback>
                 </Avatar>
+                <div className="text-left hidden sm:block">
+                  <p className="text-sm font-medium">{user?.name}</p>
+                  <p className="text-xs text-muted-foreground">{user?.role}</p>
+                </div>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -295,7 +318,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <DropdownMenuItem>Profile</DropdownMenuItem>
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={logout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Log out</span>
               </DropdownMenuItem>

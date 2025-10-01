@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import type { Task, FacilityCertification, AuditRecord } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { parseISO } from 'date-fns';
+import { useAuth } from '@/context/auth-context';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import TaskOverviewCard from '@/components/dashboard/task-overview-card';
@@ -17,6 +18,7 @@ import WelcomeBanner from '@/components/dashboard/welcome-banner';
 
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [certifications, setCertifications] = useState<FacilityCertification[]>([]);
   const [residents, setResidents] = useState<AuditRecord[]>([]);
@@ -85,7 +87,7 @@ export default function DashboardPage() {
     fetchData();
   }, [toast]);
 
-  if (loading) {
+  if (loading || !user) {
     return (
        <div className="space-y-6">
         <Skeleton className="h-24 w-full" />
@@ -105,8 +107,7 @@ export default function DashboardPage() {
     )
   }
 
-  // Assuming a mock role for demonstration
-  const userRole: 'Admin' | 'QMAP' | 'Caregiver' = 'Admin';
+  const userRole = user.role;
 
   return (
     <div className="space-y-6">
@@ -115,13 +116,13 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <TaskOverviewCard tasks={tasks} />
         
-        { (userRole === 'Admin' || userRole === 'QMAP') && <MedicationOverviewCard tasks={tasks} /> }
+        { (userRole === 'Director (Owner)' || userRole === 'QMAP Supervisor' || userRole === 'Wellness Nurse') && <MedicationOverviewCard tasks={tasks} /> }
 
-        { (userRole === 'Admin') && <ComplianceAlertsCard certifications={certifications} /> }
+        { (userRole === 'Director (Owner)' || userRole === 'Administrator Designee') && <ComplianceAlertsCard certifications={certifications} /> }
 
         <ResidentAlertsCard residents={residents} />
 
-        { (userRole === 'Admin') && <FacilityOverviewCard /> }
+        { (userRole === 'Director (Owner)' || userRole === 'Administrator Designee' || userRole === 'Maintenance') && <FacilityOverviewCard /> }
       </div>
       
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
@@ -129,7 +130,7 @@ export default function DashboardPage() {
             <TrendsChartCard tasks={tasks} />
         </div>
         <div className="lg:col-span-2">
-             { (userRole === 'Admin') && <RecentActivityCard tasks={tasks} /> }
+             { (userRole === 'Director (Owner)' || userRole === 'Administrator Designee') && <RecentActivityCard tasks={tasks} /> }
         </div>
       </div>
 
