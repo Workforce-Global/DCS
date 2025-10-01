@@ -2,6 +2,41 @@
 
 import type { Task, TaskCategory, TaskFrequency, ResolutionStatus, AppRole, AuditToolCategory, AuditRecord, AuditStatus, StaffTrainingRecord, TrainingType, TrainingStatus, RecurrenceConfig, FacilityCertification, CertificationStatus, FacilityInstallation, InstallationStatus, InstallationFrequency, ResidentCareFlag, ChecklistItem, RecurringTask as RecurringTaskSeed, StaffResponsibilityMatrixEntry, EmergencyContact, MedicationAdministrationRecord, MARStatus } from '@/types';
 import { addDays, startOfDay, getDay, getDate, subDays, subMonths, addMonths, endOfMonth, subYears, isValid, parseISO, addYears, setHours, setMinutes } from 'date-fns';
+import mockData from './mock-data.json';
+
+const {
+  allTaskCategories: importedTaskCategories,
+  allTaskFrequencies: importedTaskFrequencies,
+  allResolutionStatuses: importedResolutionStatuses,
+  allAppRoles: importedAppRoles,
+  staffNamesByRole: importedStaffNamesByRole,
+  complianceChapterTagsPool: importedComplianceChapterTagsPool,
+  allCareFlags: importedAllCareFlags,
+  specificTasksSeed: importedSpecificTasksSeed,
+  residentNamesForFaceSheets: importedResidentNamesForFaceSheets,
+  allAuditCategories: importedAuditCategories,
+  allAuditStatuses: importedAuditStatuses,
+  allTrainingTypes: importedAllTrainingTypes,
+  allTrainingStatuses: importedAllTrainingStatuses,
+  amenities: importedAmenities,
+  medications: importedMedications
+} = mockData;
+
+export const allTaskCategories: TaskCategory[] = importedTaskCategories as TaskCategory[];
+export const allTaskFrequencies: TaskFrequency[] = importedTaskFrequencies as TaskFrequency[];
+export const allResolutionStatuses: ResolutionStatus[] = importedResolutionStatuses as ResolutionStatus[];
+export const allAppRoles: AppRole[] = importedAppRoles as AppRole[];
+const staffNamesByRole: Record<AppRole, string[]> = importedStaffNamesByRole as Record<AppRole, string[]>;
+const complianceChapterTagsPool: (string | null)[] = importedComplianceChapterTagsPool;
+export const allCareFlags: ResidentCareFlag[] = importedAllCareFlags as ResidentCareFlag[];
+const specificTasksSeed: SeedTask[] = importedSpecificTasksSeed as SeedTask[];
+const residentNamesForFaceSheets: string[] = importedResidentNamesForFaceSheets;
+export const allAuditCategories: AuditToolCategory[] = importedAuditCategories as AuditToolCategory[];
+export const allAuditStatuses: AuditStatus[] = importedAuditStatuses as AuditStatus[];
+export const allTrainingTypes: TrainingType[] = importedAllTrainingTypes as TrainingType[];
+export const allTrainingStatuses: TrainingStatus[] = importedAllTrainingStatuses as TrainingStatus[];
+export const amenities: string[] = importedAmenities;
+const medications: { name: string; dosage: string; route: string; brand: string }[] = importedMedications;
 
 const getRandomElement = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
@@ -10,74 +45,7 @@ const getRandomDate = (start: Date, end: Date): Date => {
   return date;
 };
 
-export const allTaskCategories: TaskCategory[] = [
-  'Medication Management & ECP Audits',
-  'Resident Documentation & Clinical Care',
-  'Compliance & Survey Prep Tasks',
-  'Smoking, Behavior, and Environment',
-  'Facility Operations & Services',
-];
-
-export const allTaskFrequencies: TaskFrequency[] = ['Daily', 'Weekly', 'Monthly', 'Quarterly', 'As Needed', 'Annually', 'Bi-annually', 'Mid Yearly'];
-export const allResolutionStatuses: ResolutionStatus[] = ['Pending', 'Resolved', 'Escalated', 'Complete', 'Flagged'];
-
-
-export const allAppRoles: AppRole[] = [
-    'Director (Owner)',
-    'Assistant Director',
-    'Administrator Designee',
-    'Admin Assistant',
-    'Caregiver',
-    'RN (External)',
-    'Doctor (Consultant)',
-    'Nurse',
-    'Maintenance',
-    'Wellness Nurse',
-    'Housekeeping Supervisor',
-    'QMAP Supervisor',
-    'kitchen_supervisor_id', 
-    'clinical_director_id',  
-    'housekeeping_lead_id',
-    'safety_officer_id',   
-    'maintenance_id'       
-];
-
-
-const staffNamesByRole: Record<AppRole, string[]> = {
-    'Director (Owner)': ['Alex Johnson (Director)'],
-    'Assistant Director': ['Brenda Smith (Asst. Director)'],
-    'Administrator Designee': ['Carlos Ray (Admin Designee)'],
-    'Admin Assistant': ['Diana Prince (Admin Asst.)'],
-    'Caregiver': [
-        'Evan Wright (Caregiver/QMAP)',
-        'Fiona Green (Caregiver/Cook)',
-        'George Hill (Caregiver/Activities)',
-        'Hannah Scott (Caregiver/Housekeeping Lead)',
-        'Ian King (Caregiver/Night Shift)',
-    ],
-    'RN (External)': ['Jackie Nurse (RN Consultant)'],
-    'Doctor (Consultant)': ['Dr. Evelyn Reed (MD Consultant)'],
-    'Nurse': ['Wendy Bloom (Wellness Nurse)'], 
-    'Maintenance': ['Mike Fixit (Maintenance Contractor)'],
-    'Wellness Nurse': ['Wendy Bloom (Wellness Nurse)'],
-    'Housekeeping Supervisor': ['Hannah Scott (Caregiver/Housekeeping Lead)'],
-    'QMAP Supervisor': ['Evan Wright (Caregiver/QMAP)'], 
-    'kitchen_supervisor_id': ['Fiona Green (Caregiver/Cook)'],
-    'clinical_director_id': ['Alex Johnson (Director)'],
-    'housekeeping_lead_id': ['Hannah Scott (Caregiver/Housekeeping Lead)'],
-    'safety_officer_id': ['Carlos Ray (Admin Designee)'],
-    'maintenance_id': ['Mike Fixit (Maintenance Contractor)'],
-};
-
 export const allMockStaffNames: string[] = Array.from(new Set(Object.values(staffNamesByRole).flat()));
-
-
-const complianceChapterTagsPool = ["Ch. 2.15", "Ch. 7.03", "Ch. 14.31", "Ch. 9.11", "Ch. 22.01", "Ch. 14.3", "Ch. 24.1", "Ch. 12.4", "Ch. 24.3", "Ch. 12.6", null];
-
-export const allCareFlags: ResidentCareFlag[] = [
-  'wheelchair', 'walker', 'controlled_meds', 'hypertension', 'diabetes', 'dementia',
-  'fall_risk_low', 'fall_risk_medium', 'fall_risk_high', 'elopement_risk_yes', 'elopement_risk_no'
-];
 
 const getRandomCareFlags = (): ResidentCareFlag[] => {
   const flags: ResidentCareFlag[] = [];
@@ -110,33 +78,6 @@ interface SeedTask {
   validator?: AppRole | null;
   complianceChapterTag?: string | null;
 }
-
-const specificTasksSeed: SeedTask[] = [
-  { name: "Review and reconcile all new Med Orders in ECP", category: 'Medication Management & ECP Audits', responsibleRole: 'Wellness Nurse', frequency: 'Daily', deliverables: "Verified MAR entries and scanned orders", validator: 'Director (Owner)', complianceChapterTag: "Ch. 7.03" },
-  { name: "Flag and resolve discontinued meds in ECP", category: 'Medication Management & ECP Audits', responsibleRole: 'QMAP Supervisor', frequency: 'Daily', deliverables: "Discontinued log and removal confirmation", validator: 'Wellness Nurse', complianceChapterTag: "Ch. 7.03" },
-  { name: "Audit low stock / restock medication logs", category: 'Medication Management & ECP Audits', responsibleRole: ['Admin Assistant', 'Wellness Nurse'], frequency: 'Weekly', deliverables: "Reorder requests and stock checklists", validator: 'Director (Owner)', complianceChapterTag: "Ch. 7.03" },
-  { name: "Perform ECP chart review audit for MAR accuracy and cross-check", category: 'Medication Management & ECP Audits', responsibleRole: 'Director (Owner)', frequency: 'Weekly', deliverables: "Audit checklist + notes", validator: null, complianceChapterTag: "Ch. 7.03" },
-  { name: "Investigate and log medication errors", category: 'Medication Management & ECP Audits', responsibleRole: 'QMAP Supervisor', frequency: 'As Needed', deliverables: "Error investigation form", validator: 'Director (Owner)', complianceChapterTag: "Ch. 7.03" },
-  { name: "Perform 2-person narcotics destruction & documentation", category: 'Medication Management & ECP Audits', responsibleRole: ['Director (Owner)', 'Wellness Nurse'], frequency: 'As Needed', deliverables: "Signed destruction sheet", validator: 'Administrator Designee', complianceChapterTag: "Ch. 7.03" },
-  { name: "Maintain updated current med order list", category: 'Medication Management & ECP Audits', responsibleRole: 'Wellness Nurse', frequency: 'Weekly', deliverables: "Clean list per resident", validator: 'QMAP Supervisor', complianceChapterTag: "Ch. 7.03" },
-  { name: "Conduct MAR audit (all residents)", category: 'Medication Management & ECP Audits', responsibleRole: 'Wellness Nurse', frequency: 'Weekly', deliverables: "Compliance sheet, notes, resolution tracking", validator: 'Director (Owner)', complianceChapterTag: "Ch. 7.03" },
-  { name: "Update and store Resident Progress Reports", category: 'Resident Documentation & Clinical Care', responsibleRole: ['Caregiver', 'Wellness Nurse'], frequency: 'Weekly', deliverables: "Weekly chart note", validator: 'Wellness Nurse' },
-  { name: "Maintain updated Face Sheets", category: 'Resident Documentation & Clinical Care', responsibleRole: 'Admin Assistant', frequency: 'Monthly', deliverables: "Printed or digital version", validator: 'Administrator Designee' },
-  { name: "Record Treatment History: Past and ongoing", category: 'Resident Documentation & Clinical Care', responsibleRole: 'Wellness Nurse', frequency: 'Monthly', deliverables: "Chronological summary", validator: 'Wellness Nurse' },
-  { name: "Document and log fall incidents", category: 'Resident Documentation & Clinical Care', responsibleRole: 'Caregiver', frequency: 'As Needed', deliverables: "Fall log and corrective action", validator: 'Wellness Nurse' },
-  { name: "Record lift assist events", category: 'Resident Documentation & Clinical Care', responsibleRole: 'Caregiver', frequency: 'As Needed', deliverables: "Lift assist log", validator: 'Wellness Nurse' }, 
-  { name: "Update Care Plan Reviews & Assessments", category: 'Resident Documentation & Clinical Care', responsibleRole: ['Wellness Nurse', 'Director (Owner)'], frequency: 'Quarterly', deliverables: "Updated digital care plan", validator: null, complianceChapterTag: "Ch. 2.15" },
-  { name: "Conduct ECP error resolution review", category: 'Compliance & Survey Prep Tasks', responsibleRole: ['Administrator Designee', 'Director (Owner)'], frequency: 'Quarterly', deliverables: "List of resolved audit flags", validator: null, complianceChapterTag: "Ch. 2.15" },
-  { name: "Perform QMAP passing rate audit", category: 'Compliance & Survey Prep Tasks', responsibleRole: 'QMAP Supervisor', frequency: 'Monthly', deliverables: "Score sheet", validator: 'Director (Owner)', complianceChapterTag: "Ch. 9.11" },
-  { name: "Audit medication disposal logs", category: 'Compliance & Survey Prep Tasks', responsibleRole: ['Wellness Nurse', 'Maintenance'], frequency: 'Monthly', deliverables: "Disposal documentation", validator: 'Administrator Designee', complianceChapterTag: "Ch. 7.03" },
-  { name: "Post & verify Resident Rights, House Rules, Emergency Plan", category: 'Compliance & Survey Prep Tasks', responsibleRole: 'Admin Assistant', frequency: 'Monthly', deliverables: "Photos & checklist", validator: 'Administrator Designee', complianceChapterTag: "Ch. 24.1" },
-  { name: "Prepare Survey Readiness Packet", category: 'Compliance & Survey Prep Tasks', responsibleRole: 'Administrator Designee', frequency: 'Quarterly', deliverables: "Binder or PDF", validator: 'Director (Owner)' },
-  { name: "Track policy & procedure manual reviews", category: 'Compliance & Survey Prep Tasks', responsibleRole: 'Director (Owner)', frequency: 'Annually', deliverables: "Signed review sheet", validator: null },
-  { name: "Log all resident smoking activity", category: 'Smoking, Behavior, and Environment', responsibleRole: 'Housekeeping Supervisor', frequency: 'Daily', deliverables: "Time-stamped log in designated backyard area", validator: 'Administrator Designee' },
-  { name: "Audit compliance with smoking safety in designated backyard smoking area", category: 'Smoking, Behavior, and Environment', responsibleRole: 'Administrator Designee', frequency: 'Weekly', deliverables: "Violation log and supervision verification", validator: 'Director (Owner)' },
-  { name: "Observe and document behavioral incidents", category: 'Smoking, Behavior, and Environment', responsibleRole: ['Caregiver', 'Wellness Nurse'], frequency: 'As Needed', deliverables: "Incident form", validator: 'Wellness Nurse' },
-  { name: "Perform Resident Room Safety Compliance Check", category: 'Smoking, Behavior, and Environment', responsibleRole: 'Caregiver', frequency: 'Weekly', deliverables: "Room safety checklist", validator: 'Administrator Designee', complianceChapterTag: "Ch. 12.4" },
-];
 
 export const mockTasks: Task[] = specificTasksSeed.map((seed, i) => {
   const instanceStartDate = getRandomDate(new Date(2024, 9, 1), new Date(2025, 4, 13)); 
@@ -222,7 +163,7 @@ export const mockChecklistItems: ChecklistItem[] = mockTasks.map(task => ({
   validator: typeof task.validator === 'string' ? task.validator : null,
   dueDate: (task.endDate || task.startDate),
   status: task.status === 'Complete' || task.status === 'Resolved' ? 'Complete' : (task.status === 'Flagged' ? 'Flagged' : 'Pending'),
-  createdAt: task.startDate,
+  createdAt: task.startDate, 
   statusUpdatedAt: task.lastCompletedOn || task.activities.slice(-1)[0]?.timestamp || task.startDate,
   taskId: task.id,
   notes: task.notes,
@@ -232,32 +173,6 @@ export const mockChecklistItems: ChecklistItem[] = mockTasks.map(task => ({
   category: task.category,
   backfilled: Math.random() < 0.5,
 }));
-
-
-export const allAuditCategories: AuditToolCategory[] = [
-  'Health Protocols / Medications',
-  'Food Safety',
-  'Fire Safety',
-  'Office Admin',
-  'Documentation & Compliance',
-  'Personnel File & Staff Training',
-  'Postings & Required Notices',
-  'Environmental & Sanitation Safety',
-  'General ALR Compliance',
-  'Resident Records Management',
-  'Resident Care Plans', 
-  'Resident Progress Notes', 
-  'Resident Admissions & Discharges',
-  'Case Management Coordination',
-  'Medication Administration Record',
-];
-export const allAuditStatuses: AuditStatus[] = [
-    'Pending Review', 'In Progress', 'Action Required', 'Compliant', 'Non-Compliant',
-    'Resolved', 'Up-to-date', 'Archived', 'Review Needed', 'Active',
-    'Admission Pending', 'Admission Complete', 'Discharge Pending', 'Discharge Complete',
-    'Active Engagement', 'Referral Made', 'Follow-up Scheduled',
-    'Administered', 'Missed', 'Late',
-];
 
 
 export const mockAuditRecords: AuditRecord[] = Array.from({ length: 25 }, (_, i) => {
@@ -283,8 +198,6 @@ export const mockAuditRecords: AuditRecord[] = Array.from({ length: 25 }, (_, i)
     updatedAt,
   };
 });
-
-const residentNamesForFaceSheets = ["Abigail Adams", "Benjamin Franklin", "Clara Barton", "Daniel Boone", "Eleanor Roosevelt"];
 
 export const mockFaceSheetAuditRecords: AuditRecord[] = residentNamesForFaceSheets.map((name, i) => {
     const isDischarged = name === 'Eleanor Roosevelt';
@@ -386,9 +299,6 @@ export const mockStaffResponsibilityMatrix: StaffResponsibilityMatrixEntry[] = a
 })).filter(entry => entry.responsibilities.length > 0);
 
 
-export const allTrainingTypes: TrainingType[] = ['QMAP Training', 'TB Test', 'CPR Certification', 'Orientation'];
-export const allTrainingStatuses: TrainingStatus[] = ['Compliant', 'Expiring Soon', 'Overdue', 'Pending Documentation'];
-
 export const mockStaffTrainingData: StaffTrainingRecord[] = allMockStaffNames.flatMap((staffName, staffIndex) =>
   allTrainingTypes.map((trainingType, trainingTypeIndex) => {
     const completionDate = Math.random() > 0.1 ? getRandomDate(new Date(2022, 0, 1), new Date(2025, 4, 1)) : null;
@@ -428,15 +338,6 @@ export const mockStaffTrainingData: StaffTrainingRecord[] = allMockStaffNames.fl
 );
 
 export const allMockComplianceChapters = Array.from(new Set(mockTasks.map(t => t.complianceChapterTag).filter(Boolean).concat(complianceChapterTagsPool.filter(Boolean) as string[]))) as string[];
-
-export const amenities: string[] = [
-  "In-house doctor visit", "On-call physician or Registered Nurse", "Home cooked meals",
-  "Bathing, grooming, dressing, hygiene assistance", "Laundry, housekeeping, linen services",
-  "Daily activities, games, movie days", "Transportation and appointment assistance",
-  "Respite services", "Medication administration & monitoring", "Hair & nail care on call",
-  "State-licensed facility", "Private & semi-private rooms", "Wheelchair accessible",
-  "Fire sprinkler system"
-];
 
 const now = new Date(2025, 4, 13);
 export const mockCertifications: FacilityCertification[] = [
@@ -525,19 +426,6 @@ export const recurringTasksSeedData: RecurringTaskSeed[] = [
     startDateForHistory: "2024-10-01",
     generateHistory: true
   }
-];
-
-const residentNames = residentNamesForFaceSheets;
-
-const medications = [
-  { name: "Lisinopril", dosage: "20mg", route: "Oral", brand: "Zestril" },
-  { name: "Metformin", dosage: "500mg", route: "Oral", brand: "Glucophage" },
-  { name: "Amlodipine", dosage: "10mg", route: "Oral", brand: "Norvasc" },
-  { name: "Simvastatin", dosage: "40mg", route: "Oral", brand: "Zocor" },
-  { name: "Insulin Glargine", dosage: "10 units", route: "Subcutaneous", brand: "Lantus" },
-  { name: "Warfarin", dosage: "5mg", route: "Oral", brand: "Coumadin" },
-  { name: "Albuterol", dosage: "2 puffs", route: "Inhalation", brand: "ProAir" },
-  { name: "Lorazepam", dosage: "1mg", route: "Oral", brand: "Ativan" },
 ];
 
 export const mockMedicationAdministrationRecords: MedicationAdministrationRecord[] = Array.from({ length: 50 }, (_, i) => {

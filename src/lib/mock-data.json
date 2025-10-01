@@ -1,0 +1,482 @@
+
+{
+  "allTaskCategories": [
+    "Medication Management & ECP Audits",
+    "Resident Documentation & Clinical Care",
+    "Compliance & Survey Prep Tasks",
+    "Smoking, Behavior, and Environment",
+    "Facility Operations & Services"
+  ],
+  "allTaskFrequencies": [
+    "Daily",
+    "Weekly",
+    "Monthly",
+    "Quarterly",
+    "As Needed",
+    "Annually",
+    "Bi-annually",
+    "Mid Yearly"
+  ],
+  "allResolutionStatuses": [
+    "Pending",
+    "Resolved",
+    "Escalated",
+    "Complete",
+    "Flagged"
+  ],
+  "allAppRoles": [
+    "Director (Owner)",
+    "Assistant Director",
+    "Administrator Designee",
+    "Admin Assistant",
+    "Caregiver",
+    "RN (External)",
+    "Doctor (Consultant)",
+    "Nurse",
+    "Maintenance",
+    "Wellness Nurse",
+    "Housekeeping Supervisor",
+    "QMAP Supervisor",
+    "kitchen_supervisor_id",
+    "clinical_director_id",
+    "housekeeping_lead_id",
+    "safety_officer_id",
+    "maintenance_id"
+  ],
+  "staffNamesByRole": {
+    "Director (Owner)": [
+      "Alex Johnson (Director)"
+    ],
+    "Assistant Director": [
+      "Brenda Smith (Asst. Director)"
+    ],
+    "Administrator Designee": [
+      "Carlos Ray (Admin Designee)"
+    ],
+    "Admin Assistant": [
+      "Diana Prince (Admin Asst.)"
+    ],
+    "Caregiver": [
+      "Evan Wright (Caregiver/QMAP)",
+      "Fiona Green (Caregiver/Cook)",
+      "George Hill (Caregiver/Activities)",
+      "Hannah Scott (Caregiver/Housekeeping Lead)",
+      "Ian King (Caregiver/Night Shift)"
+    ],
+    "RN (External)": [
+      "Jackie Nurse (RN Consultant)"
+    ],
+    "Doctor (Consultant)": [
+      "Dr. Evelyn Reed (MD Consultant)"
+    ],
+    "Nurse": [
+      "Wendy Bloom (Wellness Nurse)"
+    ],
+    "Maintenance": [
+      "Mike Fixit (Maintenance Contractor)"
+    ],
+    "Wellness Nurse": [
+      "Wendy Bloom (Wellness Nurse)"
+    ],
+    "Housekeeping Supervisor": [
+      "Hannah Scott (Caregiver/Housekeeping Lead)"
+    ],
+    "QMAP Supervisor": [
+      "Evan Wright (Caregiver/QMAP)"
+    ],
+    "kitchen_supervisor_id": [
+      "Fiona Green (Caregiver/Cook)"
+    ],
+    "clinical_director_id": [
+      "Alex Johnson (Director)"
+    ],
+    "housekeeping_lead_id": [
+      "Hannah Scott (Caregiver/Housekeeping Lead)"
+    ],
+    "safety_officer_id": [
+      "Carlos Ray (Admin Designee)"
+    ],
+    "maintenance_id": [
+      "Mike Fixit (Maintenance Contractor)"
+    ]
+  },
+  "complianceChapterTagsPool": [
+    "Ch. 2.15",
+    "Ch. 7.03",
+    "Ch. 14.31",
+    "Ch. 9.11",
+    "Ch. 22.01",
+    "Ch. 14.3",
+    "Ch. 24.1",
+    "Ch. 12.4",
+    "Ch. 24.3",
+    "Ch. 12.6",
+    null
+  ],
+  "allCareFlags": [
+    "wheelchair",
+    "walker",
+    "controlled_meds",
+    "hypertension",
+    "diabetes",
+    "dementia",
+    "fall_risk_low",
+    "fall_risk_medium",
+    "fall_risk_high",
+    "elopement_risk_yes",
+    "elopement_risk_no"
+  ],
+  "specificTasksSeed": [
+    {
+      "name": "Review and reconcile all new Med Orders in ECP",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "Wellness Nurse",
+      "frequency": "Daily",
+      "deliverables": "Verified MAR entries and scanned orders",
+      "validator": "Director (Owner)",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Flag and resolve discontinued meds in ECP",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "QMAP Supervisor",
+      "frequency": "Daily",
+      "deliverables": "Discontinued log and removal confirmation",
+      "validator": "Wellness Nurse",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Audit low stock / restock medication logs",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": [
+        "Admin Assistant",
+        "Wellness Nurse"
+      ],
+      "frequency": "Weekly",
+      "deliverables": "Reorder requests and stock checklists",
+      "validator": "Director (Owner)",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Perform ECP chart review audit for MAR accuracy and cross-check",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "Director (Owner)",
+      "frequency": "Weekly",
+      "deliverables": "Audit checklist + notes",
+      "validator": null,
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Investigate and log medication errors",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "QMAP Supervisor",
+      "frequency": "As Needed",
+      "deliverables": "Error investigation form",
+      "validator": "Director (Owner)",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Perform 2-person narcotics destruction & documentation",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": [
+        "Director (Owner)",
+        "Wellness Nurse"
+      ],
+      "frequency": "As Needed",
+      "deliverables": "Signed destruction sheet",
+      "validator": "Administrator Designee",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Maintain updated current med order list",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "Wellness Nurse",
+      "frequency": "Weekly",
+      "deliverables": "Clean list per resident",
+      "validator": "QMAP Supervisor",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Conduct MAR audit (all residents)",
+      "category": "Medication Management & ECP Audits",
+      "responsibleRole": "Wellness Nurse",
+      "frequency": "Weekly",
+      "deliverables": "Compliance sheet, notes, resolution tracking",
+      "validator": "Director (Owner)",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Update and store Resident Progress Reports",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": [
+        "Caregiver",
+        "Wellness Nurse"
+      ],
+      "frequency": "Weekly",
+      "deliverables": "Weekly chart note",
+      "validator": "Wellness Nurse"
+    },
+    {
+      "name": "Maintain updated Face Sheets",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": "Admin Assistant",
+      "frequency": "Monthly",
+      "deliverables": "Printed or digital version",
+      "validator": "Administrator Designee"
+    },
+    {
+      "name": "Record Treatment History: Past and ongoing",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": "Wellness Nurse",
+      "frequency": "Monthly",
+      "deliverables": "Chronological summary",
+      "validator": "Wellness Nurse"
+    },
+    {
+      "name": "Document and log fall incidents",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": "Caregiver",
+      "frequency": "As Needed",
+      "deliverables": "Fall log and corrective action",
+      "validator": "Wellness Nurse"
+    },
+    {
+      "name": "Record lift assist events",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": "Caregiver",
+      "frequency": "As Needed",
+      "deliverables": "Lift assist log",
+      "validator": "Wellness Nurse"
+    },
+    {
+      "name": "Update Care Plan Reviews & Assessments",
+      "category": "Resident Documentation & Clinical Care",
+      "responsibleRole": [
+        "Wellness Nurse",
+        "Director (Owner)"
+      ],
+      "frequency": "Quarterly",
+      "deliverables": "Updated digital care plan",
+      "validator": null,
+      "complianceChapterTag": "Ch. 2.15"
+    },
+    {
+      "name": "Conduct ECP error resolution review",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": [
+        "Administrator Designee",
+        "Director (Owner)"
+      ],
+      "frequency": "Quarterly",
+      "deliverables": "List of resolved audit flags",
+      "validator": null,
+      "complianceChapterTag": "Ch. 2.15"
+    },
+    {
+      "name": "Perform QMAP passing rate audit",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": "QMAP Supervisor",
+      "frequency": "Monthly",
+      "deliverables": "Score sheet",
+      "validator": "Director (Owner)",
+      "complianceChapterTag": "Ch. 9.11"
+    },
+    {
+      "name": "Audit medication disposal logs",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": [
+        "Wellness Nurse",
+        "Maintenance"
+      ],
+      "frequency": "Monthly",
+      "deliverables": "Disposal documentation",
+      "validator": "Administrator Designee",
+      "complianceChapterTag": "Ch. 7.03"
+    },
+    {
+      "name": "Post & verify Resident Rights, House Rules, Emergency Plan",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": "Admin Assistant",
+      "frequency": "Monthly",
+      "deliverables": "Photos & checklist",
+      "validator": "Administrator Designee",
+      "complianceChapterTag": "Ch. 24.1"
+    },
+    {
+      "name": "Prepare Survey Readiness Packet",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": "Administrator Designee",
+      "frequency": "Quarterly",
+      "deliverables": "Binder or PDF",
+      "validator": "Director (Owner)"
+    },
+    {
+      "name": "Track policy & procedure manual reviews",
+      "category": "Compliance & Survey Prep Tasks",
+      "responsibleRole": "Director (Owner)",
+      "frequency": "Annually",
+      "deliverables": "Signed review sheet",
+      "validator": null
+    },
+    {
+      "name": "Log all resident smoking activity",
+      "category": "Smoking, Behavior, and Environment",
+      "responsibleRole": "Housekeeping Supervisor",
+      "frequency": "Daily",
+      "deliverables": "Time-stamped log in designated backyard area",
+      "validator": "Administrator Designee"
+    },
+    {
+      "name": "Audit compliance with smoking safety in designated backyard smoking area",
+      "category": "Smoking, Behavior, and Environment",
+      "responsibleRole": "Administrator Designee",
+      "frequency": "Weekly",
+      "deliverables": "Violation log and supervision verification",
+      "validator": "Director (Owner)"
+    },
+    {
+      "name": "Observe and document behavioral incidents",
+      "category": "Smoking, Behavior, and Environment",
+      "responsibleRole": [
+        "Caregiver",
+        "Wellness Nurse"
+      ],
+      "frequency": "As Needed",
+      "deliverables": "Incident form",
+      "validator": "Wellness Nurse"
+    },
+    {
+      "name": "Perform Resident Room Safety Compliance Check",
+      "category": "Smoking, Behavior, and Environment",
+      "responsibleRole": "Caregiver",
+      "frequency": "Weekly",
+      "deliverables": "Room safety checklist",
+      "validator": "Administrator Designee",
+      "complianceChapterTag": "Ch. 12.4"
+    }
+  ],
+  "residentNamesForFaceSheets": [
+    "Abigail Adams",
+    "Benjamin Franklin",
+    "Clara Barton",
+    "Daniel Boone",
+    "Eleanor Roosevelt"
+  ],
+  "allAuditCategories": [
+    "Health Protocols / Medications",
+    "Food Safety",
+    "Fire Safety",
+    "Office Admin",
+    "Documentation & Compliance",
+    "Personnel File & Staff Training",
+    "Postings & Required Notices",
+    "Environmental & Sanitation Safety",
+    "General ALR Compliance",
+    "Resident Records Management",
+    "Resident Care Plans",
+    "Resident Progress Notes",
+    "Resident Admissions & Discharges",
+    "Case Management Coordination",
+    "Medication Administration Record"
+  ],
+  "allAuditStatuses": [
+    "Pending Review",
+    "In Progress",
+    "Action Required",
+    "Compliant",
+    "Non-Compliant",
+    "Resolved",
+    "Up-to-date",
+    "Archived",
+    "Review Needed",
+    "Active",
+    "Admission Pending",
+    "Admission Complete",
+    "Discharge Pending",
+    "Discharge Complete",
+    "Active Engagement",
+    "Referral Made",
+    "Follow-up Scheduled",
+    "Administered",
+    "Missed",
+    "Late"
+  ],
+  "allTrainingTypes": [
+    "QMAP Training",
+    "TB Test",
+    "CPR Certification",
+    "Orientation"
+  ],
+  "allTrainingStatuses": [
+    "Compliant",
+    "Expiring Soon",
+    "Overdue",
+    "Pending Documentation"
+  ],
+  "amenities": [
+    "In-house doctor visit",
+    "On-call physician or Registered Nurse",
+    "Home cooked meals",
+    "Bathing, grooming, dressing, hygiene assistance",
+    "Laundry, housekeeping, linen services",
+    "Daily activities, games, movie days",
+    "Transportation and appointment assistance",
+    "Respite services",
+    "Medication administration & monitoring",
+    "Hair & nail care on call",
+    "State-licensed facility",
+    "Private & semi-private rooms",
+    "Wheelchair accessible",
+    "Fire sprinkler system"
+  ],
+  "medications": [
+    {
+      "name": "Lisinopril",
+      "dosage": "20mg",
+      "route": "Oral",
+      "brand": "Zestril"
+    },
+    {
+      "name": "Metformin",
+      "dosage": "500mg",
+      "route": "Oral",
+      "brand": "Glucophage"
+    },
+    {
+      "name": "Amlodipine",
+      "dosage": "10mg",
+      "route": "Oral",
+      "brand": "Norvasc"
+    },
+    {
+      "name": "Simvastatin",
+      "dosage": "40mg",
+      "route": "Oral",
+      "brand": "Zocor"
+    },
+    {
+      "name": "Insulin Glargine",
+      "dosage": "10 units",
+      "route": "Subcutaneous",
+      "brand": "Lantus"
+    },
+    {
+      "name": "Warfarin",
+      "dosage": "5mg",
+      "route": "Oral",
+      "brand": "Coumadin"
+    },
+    {
+      "name": "Albuterol",
+      "dosage": "2 puffs",
+      "route": "Inhalation",
+      "brand": "ProAir"
+    },
+    {
+      "name": "Lorazepam",
+      "dosage": "1mg",
+      "route": "Oral",
+      "brand": "Ativan"
+    }
+  ]
+}
