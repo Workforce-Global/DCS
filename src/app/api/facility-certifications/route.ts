@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import certs from '@/firebase/firestore-seed/facilityCertifications.json';
+import certs from '../../../../firebase/firestore-seed/facilityCertifications.json';
 
 export async function GET() {
   try {

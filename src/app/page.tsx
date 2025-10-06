@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -36,9 +37,21 @@ export default function DashboardPage() {
           fetch('/api/face-sheets'),
         ]);
 
-        if (!tasksResponse.ok) throw new Error(`Failed to fetch tasks: ${tasksResponse.statusText}`);
-        if (!certsResponse.ok) throw new Error(`Failed to fetch certifications: ${certsResponse.statusText}`);
-        if (!residentsResponse.ok) throw new Error(`Failed to fetch residents: ${residentsResponse.statusText}`);
+        if (!tasksResponse.ok) {
+          const errorText = await tasksResponse.text();
+          console.error("Failed to fetch tasks:", errorText);
+          throw new Error(`Failed to fetch tasks: ${tasksResponse.statusText} - ${errorText}`);
+        }
+        if (!certsResponse.ok) {
+          const errorText = await certsResponse.text();
+          console.error("Failed to fetch certifications:", errorText);
+          throw new Error(`Failed to fetch certifications: ${certsResponse.statusText} - ${errorText}`);
+        }
+        if (!residentsResponse.ok) {
+          const errorText = await residentsResponse.text();
+          console.error("Failed to fetch residents:", errorText);
+          throw new Error(`Failed to fetch residents: ${residentsResponse.statusText} - ${errorText}`);
+        }
 
         const tasksData: any[] = await tasksResponse.json();
         const certsData: any[] = await certsResponse.json();
