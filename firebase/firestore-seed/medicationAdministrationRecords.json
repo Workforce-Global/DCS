@@ -1,0 +1,22 @@
+
+[
+  {
+    "id": "mar_1",
+    "residentId": "fs_001",
+    "residentName": "Abigail Adams",
+    "roomNumber": "101",
+    "medicationName": "Lisinopril",
+    "medicationBrand": "Zestril",
+    "dose": "20mg",
+    "route": "Oral",
+    "scheduledTime": "2025-05-13T12:00:00.000Z",
+    "status": "Given",
+    "timeAdministered": "2025-05-13T11:58:00.000Z",
+    "administeredBy": "Evan Wright (Caregiver/QMAP)",
+    "notes": null,
+    "isPRN": false,
+    "isControlled": false,
+    "createdAt": "2025-05-13T12:00:00.000Z",
+    "updatedAt": "2025-05-13T11:58:00.000Z"
+  }
+]

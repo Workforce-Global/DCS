@@ -1,0 +1,17 @@
+
+[
+  {
+    "id": "audit_1",
+    "name": "General ALR Compliance Audit - Item 1",
+    "category": "General ALR Compliance",
+    "assignedRole": "Caregiver",
+    "validator": "Administrator Designee",
+    "lastCompletedDate": null,
+    "status": "Action Required",
+    "evidenceLink": "https://example.com/audit_evidence_1.pdf",
+    "chapterReferenceTag": "Ch. 12.6",
+    "notes": "Follow up required for item 1. Specific issue: Procedure not followed.",
+    "createdAt": "2024-06-25T01:54:19.467Z",
+    "updatedAt": "2024-06-25T01:54:19.467Z"
+  }
+]

@@ -1,0 +1,15 @@
+
+[
+  {
+    "id": "pn_001",
+    "name": "Abigail Adams - Weekly Note",
+    "category": "Resident Progress Notes",
+    "assignedRole": "Caregiver",
+    "lastCompletedDate": "2025-05-10T00:00:00.000Z",
+    "status": "Up-to-date",
+    "validator": "Wellness Nurse",
+    "notes": "Resident participated well in activities.",
+    "createdAt": "2025-05-10T00:00:00.000Z",
+    "updatedAt": "2025-05-10T00:00:00.000Z"
+  }
+]

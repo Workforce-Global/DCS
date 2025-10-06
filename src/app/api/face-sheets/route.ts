@@ -1,21 +1,10 @@
 
 import { NextResponse } from 'next/server';
-import { mockFaceSheetAuditRecords } from '@/lib/mock-data';
-import type { AuditRecord } from '@/types';
-import { parseISO } from 'date-fns';
+import records from '@/firebase/firestore-seed/faceSheets.json';
 
 export async function GET() {
   try {
-    const dataWithSerializableDates: AuditRecord[] = mockFaceSheetAuditRecords.map(record => ({
-      ...record,
-      lastCompletedDate: record.lastCompletedDate 
-        ? (record.lastCompletedDate instanceof Date ? record.lastCompletedDate.toISOString() : parseISO(record.lastCompletedDate as unknown as string).toISOString()) 
-        : null,
-      createdAt: record.createdAt instanceof Date ? record.createdAt.toISOString() : parseISO(record.createdAt as unknown as string).toISOString(),
-      updatedAt: record.updatedAt instanceof Date ? record.updatedAt.toISOString() : parseISO(record.updatedAt as unknown as string).toISOString(),
-    }));
-
-    return NextResponse.json(dataWithSerializableDates);
+    return NextResponse.json(records);
   } catch (error) {
     console.error("API Error in /api/face-sheets:", error);
     const errorMessage = error instanceof Error ? error.message : String(error);

@@ -1,0 +1,26 @@
+
+[
+  {
+    "id": "task_1",
+    "name": "Review and reconcile all new Med Orders in ECP",
+    "category": "Medication Management & ECP Audits",
+    "frequency": "Daily",
+    "responsibleRole": "Wellness Nurse",
+    "validator": "Director (Owner)",
+    "assignedStaff": "Wendy Bloom (Wellness Nurse)",
+    "assignedStaffId": "staff_user_1",
+    "status": "Resolved",
+    "startDate": "2025-02-09T18:03:09.111Z",
+    "endDate": "2025-02-10T18:03:09.111Z",
+    "time": "5:00 AM",
+    "progress": 100,
+    "deliverables": "Verified MAR entries and scanned orders",
+    "notes": "Task instance for 2/9/2025. Follow up with validator.",
+    "activities": [],
+    "lastCompletedOn": "2025-02-09T16:21:20.655Z",
+    "completedBy": "Wendy Bloom (Wellness Nurse)",
+    "validatorApproval": "Approved by Evan Wright (Caregiver/QMAP)",
+    "complianceChapterTag": "Ch. 7.03",
+    "residentCareFlags": ["fall_risk_low", "elopement_risk_no"]
+  }
+]

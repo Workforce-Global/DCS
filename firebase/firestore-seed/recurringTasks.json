@@ -29,7 +29,7 @@
   {
     "taskName": "Monthly Fire Extinguisher Check",
     "frequency": "monthly", 
-    "recurrenceDayOfMonth": 1, // Example: Run on the 1st of every month
+    "recurrenceDayOfMonth": 1,
     "assignedStaff": "maintenance_id",
     "validator": "safety_officer_id",
     "autoGenerateChecklist": true,

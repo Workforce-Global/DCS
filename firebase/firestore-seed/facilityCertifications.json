@@ -1,0 +1,16 @@
+
+[
+  {
+    "id": "cert1",
+    "certificationName": "State Assisted Living License",
+    "certifyingAgency": "State Health Dept.",
+    "issueDate": "2024-01-15T00:00:00.000Z",
+    "expirationDate": "2026-01-14T00:00:00.000Z",
+    "status": "Active",
+    "certificateUpload": "https://example.com/license.pdf",
+    "lastReviewedBy": "Alex Johnson (Director)",
+    "notes": "Annual renewal completed.",
+    "createdAt": "2024-01-13T12:00:00.000Z",
+    "updatedAt": "2025-01-13T12:00:00.000Z"
+  }
+]

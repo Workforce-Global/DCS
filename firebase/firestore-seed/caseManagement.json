@@ -1,0 +1,16 @@
+
+[
+  {
+    "id": "cm_001",
+    "name": "Helping Hands Agency - Q2 Review",
+    "category": "Case Management Coordination",
+    "assignedRole": "Administrator Designee",
+    "lastCompletedDate": "2025-04-25T00:00:00.000Z",
+    "status": "Active Engagement",
+    "validator": "Director (Owner)",
+    "notes": "Quarterly review completed, no issues.",
+    "chapterReferenceTag": "Ch. 2.15",
+    "createdAt": "2025-04-25T00:00:00.000Z",
+    "updatedAt": "2025-04-25T00:00:00.000Z"
+  }
+]

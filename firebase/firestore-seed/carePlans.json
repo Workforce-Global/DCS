@@ -1,0 +1,16 @@
+
+[
+  {
+    "id": "cp_001",
+    "name": "George Washington - Care Plan Q2 Review",
+    "category": "Resident Care Plans",
+    "assignedRole": "Wellness Nurse",
+    "lastCompletedDate": "2025-04-20T00:00:00.000Z",
+    "status": "Active",
+    "validator": "Director (Owner)",
+    "evidenceLink": "https://example.com/cp_washington.pdf",
+    "chapterReferenceTag": "Ch. 2.15",
+    "createdAt": "2025-04-20T00:00:00.000Z",
+    "updatedAt": "2025-04-20T00:00:00.000Z"
+  }
+]

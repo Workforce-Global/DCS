@@ -1,0 +1,16 @@
+
+[
+  {
+    "id": "adm_001",
+    "name": "Ken Adams - Admission",
+    "category": "Resident Admissions & Discharges",
+    "assignedRole": "Admin Assistant",
+    "lastCompletedDate": "2025-05-10T00:00:00.000Z",
+    "status": "Admission Complete",
+    "validator": "Administrator Designee",
+    "notes": "All paperwork signed, room ready.",
+    "evidenceLink": "https://example.com/admission_kadams.pdf",
+    "createdAt": "2025-05-08T00:00:00.000Z",
+    "updatedAt": "2025-05-10T00:00:00.000Z"
+  }
+]
