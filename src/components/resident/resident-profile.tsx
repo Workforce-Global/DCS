@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -106,16 +107,15 @@ export function ResidentProfile({ resident, onUpdateResident, loading }: Residen
         </div>
       </header>
 
-      <div className="flex-grow">
-        <Tabs defaultValue="overview" className="h-full flex flex-col">
-          <TabsList className="mx-4 mt-4">
+      <Tabs defaultValue="overview" className="h-full flex flex-col flex-1 min-h-0">
+          <TabsList className="mx-4 mt-4 shrink-0">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="care">Care & Notes</TabsTrigger>
             <TabsTrigger value="logs">Logs & History</TabsTrigger>
             <TabsTrigger value="docs">Docs & Contacts</TabsTrigger>
           </TabsList>
           
-          <ScrollArea className="flex-grow">
+          <ScrollArea className="flex-1">
             <TabsContent value="overview" className="m-0 p-4">
                 <OverviewTab resident={resident} />
             </TabsContent>
@@ -130,9 +130,8 @@ export function ResidentProfile({ resident, onUpdateResident, loading }: Residen
             </TabsContent>
           </ScrollArea>
         </Tabs>
-      </div>
 
-       <footer className="p-2 border-t text-xs text-muted-foreground text-right">
+       <footer className="p-2 border-t text-xs text-muted-foreground text-right shrink-0">
             Last updated: {format(new Date(resident.updatedAt), 'PPp')}
        </footer>
     </div>
