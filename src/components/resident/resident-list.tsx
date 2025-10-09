@@ -34,7 +34,7 @@ export function ResidentList({ residents, loading }: ResidentListProps) {
 
   return (
     <ScrollArea className="h-full">
-      <div className="p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="p-2 space-y-2">
         {residents.length > 0 ? (
           residents.map(resident => (
             <Link
@@ -42,7 +42,7 @@ export function ResidentList({ residents, loading }: ResidentListProps) {
               href={`/resident-records/face-sheets/${resident.id}`}
               className="block rounded-lg border bg-card text-card-foreground shadow-sm hover:bg-muted transition-colors"
             >
-              <div className="flex items-center gap-4 p-4">
+              <div className="flex items-center gap-4 p-3">
                   <Avatar className="h-12 w-12">
                     <AvatarImage src={resident.avatarUrl} alt={resident.name} />
                     <AvatarFallback>{resident.name.charAt(0)}</AvatarFallback>

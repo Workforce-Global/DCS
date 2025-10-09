@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, 'useState', useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import type { AuditRecord } from '@/types';
 import { useToast } from "@/hooks/use-toast";
@@ -64,7 +64,7 @@ export default function ResidentProfilePage() {
     toast({ title: "Resident Updated", description: `Record for ${updatedResident.name} has been saved.` });
   };
   
-  const handleAddResident = (newResidentData: Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'assignedRole'>) => {
+  const handleAddResident = async (newResidentData: Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'assignedRole'>) => {
     const newResidentId = `res_${Date.now()}`;
     const newResident: AuditRecord = {
         id: newResidentId,
@@ -75,16 +75,36 @@ export default function ResidentProfilePage() {
         ...newResidentData,
     };
     
-    // In a real app, you would POST this to your API
-    console.log("Adding new resident (UI only):", newResident);
+    try {
+        const response = await fetch('/api/face-sheets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newResident),
+        });
 
-    toast({
-        title: "Resident Added",
-        description: `${newResident.name} has been added to the directory.`
-    });
-    
-    setIsAddResidentOpen(false);
-    router.push(`/resident-records/face-sheets/${newResidentId}`);
+        if (!response.ok) {
+            throw new Error('Failed to save resident.');
+        }
+        
+        const result = await response.json();
+        console.log(result.message);
+
+        toast({
+            title: "Resident Added",
+            description: `${newResident.name} has been added to the directory (simulated save).`
+        });
+        
+        setIsAddResidentOpen(false);
+        // Navigate to the new resident's page. In a real app, you'd refetch the list.
+        // For this simulation, we navigate to a URL, but the new resident won't be in the list on refresh.
+        router.push(`/resident-records/face-sheets`);
+    } catch (error) {
+         toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not save the new resident."
+        });
+    }
   };
 
   const handleDialogClose = () => {
@@ -114,4 +134,3 @@ export default function ResidentProfilePage() {
     </div>
   );
 }
-
