@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, 'useState', useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import type { AuditRecord } from '@/types';
 import { useToast } from "@/hooks/use-toast";
