@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import items from '@/firebase/firestore-seed/checklists.json';
+import items from '../../../../firebase/firestore-seed/checklists.json';
 
 export async function GET() {
   try {

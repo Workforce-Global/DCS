@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import allRecords from '@/firebase/firestore-seed/auditRecords.json';
+import allRecords from '../../../../firebase/firestore-seed/auditRecords.json';
 import type { AuditRecord } from '@/types';
 
 

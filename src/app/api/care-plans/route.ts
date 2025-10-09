@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import records from '@/firebase/firestore-seed/carePlans.json';
+import records from '../../../../firebase/firestore-seed/carePlans.json';
 
 export async function GET() {
   try {
