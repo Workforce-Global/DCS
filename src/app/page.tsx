@@ -40,17 +40,17 @@ export default function DashboardPage() {
         if (!tasksResponse.ok) {
           const errorText = await tasksResponse.text();
           console.error("Failed to fetch tasks:", errorText);
-          throw new Error(`Failed to fetch tasks: ${tasksResponse.statusText} - ${errorText}`);
+          throw new Error(`Failed to fetch tasks: ${tasksResponse.statusText}`);
         }
         if (!certsResponse.ok) {
           const errorText = await certsResponse.text();
           console.error("Failed to fetch certifications:", errorText);
-          throw new Error(`Failed to fetch certifications: ${certsResponse.statusText} - ${errorText}`);
+          throw new Error(`Failed to fetch certifications: ${certsResponse.statusText}`);
         }
         if (!residentsResponse.ok) {
           const errorText = await residentsResponse.text();
           console.error("Failed to fetch residents:", errorText);
-          throw new Error(`Failed to fetch residents: ${residentsResponse.statusText} - ${errorText}`);
+          throw new Error(`Failed to fetch residents: ${residentsResponse.statusText}`);
         }
 
         const tasksData: any[] = await tasksResponse.json();

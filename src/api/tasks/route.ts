@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import tasks from '../../../firebase/firestore-seed/tasks.json';
+import tasks from '../../firebase/firestore-seed/tasks.json';
 
 export async function GET() {
   try {
