@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -9,11 +10,13 @@ import { ResidentList } from '@/components/resident/resident-list';
 import { ResidentProfile } from '@/components/resident/resident-profile';
 import { Contact, PlusCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AddResidentDialog } from '@/components/resident/add-resident-dialog';
 
 export default function ResidentDirectoryPage() {
   const [allResidents, setAllResidents] = useState<AuditRecord[]>([]);
   const [selectedResidentId, setSelectedResidentId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isAddResidentOpen, setIsAddResidentOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -58,10 +61,20 @@ export default function ResidentDirectoryPage() {
     toast({ title: "Resident Updated", description: `Record for ${updatedResident.name} has been saved.` });
   };
   
-  const handleAddResident = () => {
+  const handleAddResident = (newResidentData: Omit<AuditRecord, 'id' | 'createdAt' | 'updatedAt' | 'category' | 'assignedRole'>) => {
+    const newResident: AuditRecord = {
+        id: `res_${Date.now()}`, // temp ID
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        category: "Resident Records Management",
+        assignedRole: "Admin Assistant",
+        ...newResidentData,
+    };
+    setAllResidents(prev => [newResident, ...prev]);
+    setSelectedResidentId(newResident.id);
     toast({
-        title: "Feature Coming Soon",
-        description: "A form to add a new resident will be implemented here."
+        title: "Resident Added",
+        description: `${newResident.name} has been added to the directory.`
     });
   };
 
@@ -75,7 +88,7 @@ export default function ResidentDirectoryPage() {
                 </h1>
                 <p className="text-muted-foreground">Select a resident to view their complete profile.</p>
             </div>
-            <Button onClick={handleAddResident}>
+            <Button onClick={() => setIsAddResidentOpen(true)}>
                 <PlusCircle className="mr-2 h-4 w-4" />
                 Add Resident
             </Button>
@@ -98,6 +111,11 @@ export default function ResidentDirectoryPage() {
           />
         </ResizablePanel>
       </ResizablePanelGroup>
+       <AddResidentDialog 
+        isOpen={isAddResidentOpen}
+        onClose={() => setIsAddResidentOpen(false)}
+        onAddResident={handleAddResident}
+      />
     </div>
   );
 }
