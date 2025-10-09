@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -7,15 +8,14 @@ import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Building2 } from 'lucide-react';
+import Link from 'next/link';
 
 interface ResidentListProps {
   residents: AuditRecord[];
-  selectedResidentId: string | null;
-  onSelectResident: (id: string) => void;
   loading: boolean;
 }
 
-export function ResidentList({ residents, selectedResidentId, onSelectResident, loading }: ResidentListProps) {
+export function ResidentList({ residents, loading }: ResidentListProps) {
   if (loading) {
     return (
       <div className="p-2 space-y-2">
@@ -34,36 +34,33 @@ export function ResidentList({ residents, selectedResidentId, onSelectResident, 
 
   return (
     <ScrollArea className="h-full">
-      <div className="p-2">
+      <div className="p-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {residents.length > 0 ? (
           residents.map(resident => (
-            <button
+            <Link
               key={resident.id}
-              onClick={() => onSelectResident(resident.id)}
-              className={cn(
-                "w-full text-left p-2 rounded-md transition-colors flex items-center gap-3",
-                selectedResidentId === resident.id
-                  ? "bg-primary text-primary-foreground"
-                  : "hover:bg-muted"
-              )}
+              href={`/resident-records/face-sheets/${resident.id}`}
+              className="block rounded-lg border bg-card text-card-foreground shadow-sm hover:bg-muted transition-colors"
             >
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={resident.avatarUrl} alt={resident.name} />
-                <AvatarFallback>{resident.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="font-semibold text-sm">{resident.name}</p>
-                <p className={cn(
-                    "text-xs",
-                    selectedResidentId === resident.id ? "text-primary-foreground/80" : "text-muted-foreground"
-                )}>
-                  Room: {resident.roomNumber || 'N/A'}
-                </p>
+              <div className="flex items-center gap-4 p-4">
+                  <Avatar className="h-12 w-12">
+                    <AvatarImage src={resident.avatarUrl} alt={resident.name} />
+                    <AvatarFallback>{resident.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold text-sm">{resident.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Room: {resident.roomNumber || 'N/A'}
+                    </p>
+                     <p className="text-xs text-muted-foreground">
+                      Status: {resident.status}
+                    </p>
+                  </div>
               </div>
-            </button>
+            </Link>
           ))
         ) : (
-          <div className="text-center p-8 text-muted-foreground">
+          <div className="col-span-full text-center p-8 text-muted-foreground">
              <Building2 className="mx-auto h-10 w-10 mb-2"/>
             No residents found.
           </div>

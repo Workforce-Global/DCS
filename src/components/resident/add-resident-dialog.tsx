@@ -16,7 +16,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { CalendarIcon, Save, X } from 'lucide-react';
 import { format } from 'date-fns';
 import type { AuditRecord, AuditStatus } from '@/types';
-import { allAuditStatuses } from '@/lib/mock-data';
 
 const residentSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -53,6 +52,14 @@ export function AddResidentDialog({ isOpen, onClose, onAddResident }: AddResiden
   React.useEffect(() => {
     if (!isOpen) {
       reset();
+    } else {
+        reset({
+          name: '',
+          roomNumber: '',
+          dob: null,
+          admissionDate: new Date(),
+          status: 'Active',
+        });
     }
   }, [isOpen, reset]);
 
@@ -62,14 +69,12 @@ export function AddResidentDialog({ isOpen, onClose, onAddResident }: AddResiden
       status: data.status as AuditStatus,
       dob: data.dob ? format(data.dob, 'yyyy-MM-dd') : undefined,
       admissionDate: format(data.admissionDate, 'yyyy-MM-dd'),
-      // Default values for non-form fields
       residentCareFlags: [],
       emergencyContacts: [],
       lastCompletedDate: new Date(),
       avatarUrl: `https://i.pravatar.cc/150?u=${data.name.replace(/\s/g, '')}`,
     };
     onAddResident(newResident);
-    onClose();
   };
 
   const relevantStatuses = ['Active', 'Pending Move-in', 'Admission Pending'];

@@ -3,13 +3,14 @@
 
 import React from 'react';
 import type { AuditRecord } from '@/types';
+import { useRouter } from 'next/navigation';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Edit, FileDown, PlusCircle, AlertTriangle, Brain, Droplets, Accessibility } from 'lucide-react';
+import { Edit, FileDown, PlusCircle, AlertTriangle, Brain, Droplets, Accessibility, ArrowLeft } from 'lucide-react';
 import { format, differenceInYears } from 'date-fns';
 import { getCareFlagIcon } from '../icons';
 
@@ -25,6 +26,8 @@ interface ResidentProfileProps {
 }
 
 export function ResidentProfile({ resident, onUpdateResident, loading }: ResidentProfileProps) {
+  const router = useRouter();
+
   if (loading) {
     return (
       <div className="p-6 space-y-6 h-full">
@@ -45,7 +48,7 @@ export function ResidentProfile({ resident, onUpdateResident, loading }: Residen
   if (!resident) {
     return (
       <div className="h-full flex items-center justify-center">
-        <p className="text-muted-foreground">Select a resident to see their profile.</p>
+        <p className="text-muted-foreground">Resident data could not be loaded.</p>
       </div>
     );
   }
@@ -78,10 +81,13 @@ export function ResidentProfile({ resident, onUpdateResident, loading }: Residen
   }
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-full flex flex-col rounded-lg border bg-card">
       <header className="p-4 border-b">
         <div className="flex justify-between items-start gap-4">
           <div className="flex items-center gap-4">
+             <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" onClick={() => router.push('/resident-records/face-sheets')}>
+                <ArrowLeft className="h-4 w-4" />
+            </Button>
             <Avatar className="h-20 w-20">
               <AvatarImage src={resident.avatarUrl} alt={resident.name} />
               <AvatarFallback>{resident.name.charAt(0)}</AvatarFallback>
