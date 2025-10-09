@@ -7,7 +7,8 @@ import { parseISO } from 'date-fns';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ResidentList } from '@/components/resident/resident-list';
 import { ResidentProfile } from '@/components/resident/resident-profile';
-import { Contact } from 'lucide-react';
+import { Contact, PlusCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function ResidentDirectoryPage() {
   const [allResidents, setAllResidents] = useState<AuditRecord[]>([]);
@@ -56,15 +57,28 @@ export default function ResidentDirectoryPage() {
     setAllResidents(prev => prev.map(r => r.id === updatedResident.id ? updatedResident : r));
     toast({ title: "Resident Updated", description: `Record for ${updatedResident.name} has been saved.` });
   };
+  
+  const handleAddResident = () => {
+    toast({
+        title: "Feature Coming Soon",
+        description: "A form to add a new resident will be implemented here."
+    });
+  };
 
   return (
     <div className="h-[calc(100vh-8rem)] w-full flex flex-col">
-       <div className="flex-shrink-0 pb-4">
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-                <Contact className="h-7 w-7 text-accent" />
-                Resident Directory
-            </h1>
-            <p className="text-muted-foreground">Select a resident to view their complete profile.</p>
+       <div className="flex-shrink-0 pb-4 flex justify-between items-center">
+            <div>
+                <h1 className="text-2xl font-bold flex items-center gap-2">
+                    <Contact className="h-7 w-7 text-accent" />
+                    Resident Directory
+                </h1>
+                <p className="text-muted-foreground">Select a resident to view their complete profile.</p>
+            </div>
+            <Button onClick={handleAddResident}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add Resident
+            </Button>
         </div>
       <ResizablePanelGroup direction="horizontal" className="flex-grow rounded-lg border bg-card">
         <ResizablePanel defaultSize={25} minSize={20} maxSize={30}>
